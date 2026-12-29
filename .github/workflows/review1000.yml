@@ -1,0 +1,22 @@
+name: Verify guide recovery
+on:
+  push:
+    branches: [qa/genie-error-ci]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: git show 04816bf:dist/guide.js > baseline.js && node thousand.cjs baseline.js
+      - run: git show 32b309a:dist/guide.js > prior.js && node recovery.cjs prior.js
+      - run: node test.cjs && node test-ui.cjs && node stress.cjs
+      - run: git show 18ada9a:dist/engine.js > previous.js && node replay.cjs previous.js
