@@ -114,6 +114,9 @@ group('Is the light converted to an electrical signal by a photovoltaic infrared
 group('Do you need a compact radiation spectrometer based on a scintillator?',/Pocket scintillation/)
 group('Are you measuring gas absorption with a narrow infrared filter?',/InAsSb/,2.5)
 trait('Do you need an instrument that separates shortwave infrared light into a spectrum?',(b,f)=>b==='SWIR'&&f.includes('Miniature'))
+// Used only to resolve contradictory band answers.
+const shortBand=qs.length
+band('Is your signal in the visible or ultraviolet range, including extreme UV?','Visible|UV|EUV',0)
 const answers=['Yes','No','Don’t know','Probably','Probably not']
 const scale=[1,-1,0,.5,-.5]
 function rank(history,excluded=[],scoreOnly=false){
@@ -156,7 +159,7 @@ function waveguide(models,clues){
  return {possible,cut:clues.length<6&&possible.length>1?cut:null}
 }
 
-// Only review questions with an equivalent, less technical wording.
+// Prefer a less technical wording when available.
 // A correction replaces evidence and never contributes an extra vote.
 const secondLook=new Map()
 function rephrase(prefix,label){
@@ -191,6 +194,7 @@ rephrase('Is the signal a radio','Should I include radio waves, microwaves and m
 rephrase('Do you want a radio platform','Does the receiver also need to send radio signals?')
 rephrase('Are you sensing an electric','Is the electric or magnetic field you care about constant or slowly varying?')
 rephrase('Is the source an X-ray','Are you trying to pick up X-rays?')
+rephrase('Are you specifically looking for a single-zone','Is one distance reading at a time, with a rated maximum of four meters, what you need?')
 const lightId=qs.findIndex(q=>q.label.startsWith('Are you trying to detect light'))
 const lightBands=['Is the light visible','Are you detecting ultraviolet','Are you measuring infrared radiation'].map(p=>qs.findIndex(x=>x.label.startsWith(p)))
 const heatId=qs.findIndex(q=>q.label.startsWith('Is the goal to sense heat'))
@@ -206,8 +210,44 @@ function reviewQuestion(s,decision){
  }
  if(history.length<4)return null
  if(val(lightId)>0&&lightBands.every(k=>val(k)<0)){
-  const missed=lightBands.find(k=>!checked.includes(k))
-  if(missed!=null)return {index:missed,label:secondLook.get(missed),hint:'We haven’t found the kind of light yet. Let’s check this one.'}
+  if(!votes.has(shortBand))return {index:shortBand,label:qs[shortBand].label,probe:true,hint:'You ruled out all three light bands. Let’s check which part of the spectrum fits.'}
+  const [visible,uv,ir]=lightBands
+  const pair=val(shortBand)>0?[visible,uv]:[lightId,ir]
+  const missed=pair.find(k=>!checked.includes(k))
+  if(missed===lightId)return {index:lightId,label:'Should I still limit the search to visible, infrared or ultraviolet light?'}
+  if(missed!=null)return {index:missed,label:secondLook.get(missed)}
+ }
+ // Find the smallest sets of conflicting clues across the surviving groups.
+ const conflicts=i=>history.filter(([q,a])=>scale[a]&&qs[q].yes[i]!== (scale[a]>0))
+ const verify=q=>({index:q,label:secondLook.get(q)||qs[q].label,hint:secondLook.has(q)?'This detail could change my suggestion.':'Your earlier answer conflicts with other clues. Please check this detail.'})
+ const canReview=q=>!checked.includes(q)&&secondLook.has(q)
+ const lead=decision.top.i
+ const misses=conflicts(lead)
+ if(misses.length&&history.every(([q,a])=>Math.abs(scale[a])===1)){
+  const repairs=new Map()
+  for(const {i,p} of decision.sorted){
+   if(!p)break
+   const errors=conflicts(i)
+   if(errors.length!==1)continue
+   const q=errors[0][0]
+   if(!checked.includes(q))repairs.set(q,(repairs.get(q)||0)+1)
+  }
+  const choice=[...repairs].sort((a,b)=>b[1]-a[1]||history.findIndex(x=>x[0]===a[0])-history.findIndex(x=>x[0]===b[0]))[0]
+  if(choice&&(!checked.length||history.length>=9))return verify(choice[0])
+ }
+ if(decision.guess&&!misses.length){
+  for(const {i,p} of decision.sorted.slice(1)){
+   if(p<.02)break
+   const errors=conflicts(i)
+   if(errors.length!==1)continue
+   const q=errors[0][0]
+   if(checked.includes(q))continue
+   const diff=qs.flatMap((x,k)=>x.yes[i]!==x.yes[lead]?[k]:[])
+   if(diff.filter(k=>qs[k].weight>0).length>4)continue
+   const k=diff.find(k=>qs[k].weight>0&&!votes.has(k))
+   if(k!=null&&scale[votes.get(q)]&&!history.some(([id,v])=>diff.includes(id)&&v===2))return {index:k,label:qs[k].label,probe:true,group:lead}
+   if(canReview(q))return verify(q)
+  }
  }
  let best=null,importance=0
  for(const [q,a] of history){
@@ -247,7 +287,7 @@ function reviewQuestion(s,decision){
    if(support>weakest)continue
    const rival=alternative.sorted.find(x=>x.i!==decision.top.i)
    if(!rival||rival.p<.09)continue
-   const distinguishing=qs.map((x,i)=>({x,i})).filter(({x,i})=>!votes.has(i)&&x.yes[rival.i]!==x.yes[decision.top.i])
+   const distinguishing=qs.map((x,i)=>({x,i})).filter(({x,i})=>x.weight>0&&!votes.has(i)&&x.yes[rival.i]!==x.yes[decision.top.i])
      .sort((a,b)=>b.x.weight-a.x.weight)[0]
    if(!distinguishing)continue
    weakest=support

@@ -41,7 +41,7 @@ Specifications may be measured at different wavelengths, temperatures, bias volt
 
 ## How matching works
 
-The family engine uses 104 questions across 81 groups. An equal prior per group avoids favoring a manufacturer with many package variants. Each definite answer adds or subtracts 1.56 from the log score. Tentative answers use half that weight. Don’t know carries zero weight. A question's selection priority is proportional to the product of the weight on each side of the split, adjusted to favor application questions.
+The family engine uses 104 regular questions plus one conditional band check across 81 groups. An equal prior per group avoids favoring a manufacturer with many package variants. Each definite answer adds or subtracts 1.56 from the log score. Tentative answers use half that weight. Don’t know carries zero weight. A question's selection priority is proportional to the product of the weight on each side of the split, adjusted to favor application questions.
 
 The first guess requires at least four informative clues, positive support and 86% of normalized group weight. This is a heuristic threshold. It has no calibration against real customers.
 
@@ -53,7 +53,17 @@ Keep going asks for more evidence. Try another model excludes a single example. 
 
 ## Regression coverage
 
-With rechecks enabled, consistent simulated answers took 5–15 questions to identify all 81 groups before model refinement. In 484 simulations, one of the first six distinct answers was inverted and later answers followed catalog traits. Within 25 prompts, 465 reached the intended group, 17 guessed another group and two were unresolved. This measures recovery from a single error under ideal follow-up conditions. Persistent misunderstandings and incomplete product coverage can still lead to poor suggestions.
+Compared with ebdaf5d, the revised group finder produced the following results. Each error run flips one definite answer and then uses the catalog traits, including on rechecks. Counts include probes and rechecks. Runs stop at 25 prompts before model refinement.
+
+| Scenario | Previous correct | Current correct | Previous mean prompts | Current mean prompts |
+| --- | ---: | ---: | ---: | ---: |
+| Consistent | 81/81 | 81/81 | 9.06 | 9.48 |
+| Single error in first six distinct clues | 465/484 | 484/484 | 13.19 | 13.39 |
+| Later errors shared by both versions | 147/233 | 198/233 | 16.06 | 14.52 |
+
+The 17 early wrong guesses included four where only one catalog trait separated two groups. Before accepting a perfect match, the engine now checks close alternatives with at least 2% relative weight, at most four distinguishing traits and one contradicting answer. It prefers an unused distinguishing question. If no group fits all firm answers, it checks the clue whose removal restores the most groups, breaking ties by question order. For conflicting optical bands, a conditional question splits visible and UV from infrared and non-optical applications. This helps preserve the two-review limit. The original 86% threshold remains.
+
+The later comparison matches by target group and flipped question from positions 7–15 in the baseline. Paths change with the engine. Across all 275 later errors in the current suite, 239 recovered, nine guessed incorrectly and 27 remained unresolved. The suite enforces mean prompt budgets of 9.5 for consistent answers and 13.5 for early mistakes. These are synthetic regression checks. They assume correct follow-ups and cannot establish performance with real users.
 
 The baseline scoring tests without review using simulated consistent answers recovered 81 of 81 groups. Skipping every fourth answer recovered 70 of 81. Within known groups, 315 of 367 models reached a unique pick within seven questions and 52 remained unresolved. These are synthetic consistency checks using stored traits. They do not estimate real-world selection accuracy.
 

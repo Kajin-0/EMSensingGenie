@@ -175,16 +175,18 @@ assert.deepEqual([...Object.keys(guides).filter(k=>!used.has(k))],[])
 // Simulate an early misclick, then answer all subsequent questions
 // (including reworded checks) according to the stored group traits.
 eval(script+`
+let turns=[],late=[],unanswered=0,bad=0
 let unresolved=0,injected=0,recovered=0,checks=0,clean=0,cleanTurns=[]
 for(const [target,g] of db.entries()){
- for(let inject=-1;inject<6;inject++){
+ for(let inject=-1;inject<15;inject++){
   const s={history:[],excluded:[],checked:[],until:0}
   let wrong=false
   for(let turn=0;turn<25;turn++){
    const d=decide(s),review=reviewQuestion(s,d)
    if(!review&&d.guess){
     if(inject===-1){assert.equal(d.top.i,target);clean++;cleanTurns.push(turn)}
-    if(wrong){injected++;recovered+=Number(d.top.i===target)}
+    if(wrong&&inject<6){turns.push(turn);injected++;recovered+=Number(d.top.i===target)}
+    if(wrong&&inject>=6){late.push(turn);bad+=Number(d.top.i!==target)}
     break
    }
    assert(review||d.canAsk)
@@ -199,12 +201,22 @@ for(const [target,g] of db.entries()){
    if(review)recordReview(s,review,a)
    else s.history.push([q,a])
    assert(s.checked.length<=2)
-   if(turn===24){assert(wrong);injected++;unresolved++;break}
+   if(turn===24){
+    assert(wrong)
+    if(inject<6){turns.push(25);injected++;unresolved++}
+    else {late.push(25);unanswered++}
+    break
+   }
   }
  }
 }
 assert.equal(clean,db.length)
-assert(injected>450&&recovered/injected>.9)
+const mean=x=>x.reduce((a,b)=>a+b,0)/x.length
+assert.equal(injected,484)
+assert.equal(recovered,injected)
+assert(mean(cleanTurns)<=9.5&&Math.max(...cleanTurns)<=15&&mean(turns)<=13.5)
+assert(late.length>240&&(bad+unanswered)/late.length<.15)
+console.log({cleanMean:mean(cleanTurns),earlyMean:mean(turns),late:late.length,bad,unanswered,lateMean:mean(late)})
 console.log({clean,min:Math.min(...cleanTurns),max:Math.max(...cleanTurns),injected,recovered,unresolved,incorrect:injected-recovered-unresolved,checks})
 assert.deepEqual(possibilities(decide({history:[],excluded:[],until:0}),[]),[])
 const s={history:[[lightId,1],[heatId,0]],excluded:[],checked:[],until:0}
