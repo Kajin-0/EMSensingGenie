@@ -49,6 +49,7 @@ function simulate(advise,clean=false){
  const rows=[]
  for(const line of tasks)for(const site of sites){
   const [job,ids,list]=line.split('|'),yes=new Set(list.split(' '))
+  if(yes.has("door"))yes.add("shut");if(yes.has("remote"))yes.add("command")
   const truth=k=>yes.has(k)?1:-1
   const prefs={surfaceCheck:-truth('air'),rangeCheck:truth('distance'),colorCheck:truth('color'),stillCheck:truth('still'),uvRetry:truth('uv'),warmCheck:truth('heat'),ordinary:truth('picture')}
   const i=sites.indexOf(site),a={},errors=[],unsure=[]
@@ -97,7 +98,7 @@ if(process.argv[2]){
 const stats=report(rows)
 if(process.env.DETAIL)fs.writeFileSync(process.env.DETAIL,JSON.stringify(rows))
 const replay=new Function(fs.readFileSync('dist/guide.js','utf8')+';return replayClues')()
-assert(stats.questions<=7006&&stats.correct>=366&&stats.wrong<=443)
+assert(stats.questions<=7006&&stats.correct>=371&&stats.wrong<=438)
 let extra=0,edits=0
 // Optional user review, distinct from first-pick scoring. Assume the user
 // identifies the flipped answers and gives definite answers on new branches.
@@ -120,4 +121,4 @@ const fixed=rows.map(row=>{
 })
 const recovery=report(fixed)
 console.log({edits,extra,totalPromptsIncludingAbandoned:stats.questions+extra})
-assert(recovery.correct>=944)
+assert(recovery.correct>=948&&recovery.wrong===0)
