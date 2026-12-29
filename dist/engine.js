@@ -1,0 +1,154 @@
+// Family priors are independent of the number of catalog variants.
+const threshold=.86
+const qs=[]
+function trait(label,test,weight=1){
+ const yes=db.map(([b,f,t,models])=>typeof test==='function'?test(b,f,t,models):t.split(' ').includes(test))
+ if(yes.some(Boolean)&&yes.some(x=>!x))qs.push({label,yes,weight})
+}
+const band=(q,s,w=1)=>trait(q,b=>s.split('|').includes(b),w)
+const group=(q,re,w=1)=>trait(q,(b,f)=>re.test(f),w)
+band('Are you trying to detect light, including infrared or ultraviolet?','EUV|UV|Visible|Near IR|SWIR|MWIR|Mid IR|LWIR|Far IR',1.5)
+trait('Are you looking for a particular scientific instrument from a research mission or observatory?','space',1.25)
+trait('Do you want to form an image or map?','image',1.15)
+band('Are you measuring infrared radiation?','Near IR|SWIR|MWIR|Mid IR|LWIR|Far IR')
+band('Are you detecting X-rays or gamma rays?','Gamma|X-ray')
+band('Is the signal a radio or microwave signal, including millimeter waves?','Radio|Microwave|Millimeter wave|mmWave / THz')
+band('Are you sensing an electric or magnetic field that is steady or changing slowly?','Static field|Low frequency|Electric field')
+band('Is the light visible to the human eye?','Visible')
+band('Are you detecting ultraviolet light?','EUV|UV')
+band('Are you specifically interested in extreme ultraviolet radiation?','EUV')
+band('Is the radiation coming from radioactive decay or another gamma-ray source?','Gamma')
+band('Is the source an X-ray tube or X-ray beam?','X-ray')
+band('Is your signal in the near infrared, like a TV remote or a 940 nm LED?','Near IR')
+band('Are you working in the shortwave infrared, such as 1550 nm telecom light?','SWIR')
+band('Is the wavelength in the mid-infrared, around 3 to 5 micrometers?','MWIR|Mid IR')
+band('Are you interested in longwave infrared, around 8 to 14 micrometers?','LWIR')
+band('Are you studying far-infrared radiation beyond roughly 30 micrometers?','Far IR')
+band('Are you looking for terahertz or submillimeter signals?','Terahertz|mmWave / THz')
+band('Is your signal in the millimeter-wave range, roughly 30 to 300 GHz?','Millimeter wave|mmWave / THz')
+band('Is this primarily a microwave measurement?','Microwave')
+band('Is this a radio receiver or antenna application?','Radio')
+band('Are you interested in electric fields or capacitance?','Electric field')
+band('Is the field you want to measure static?','Static field')
+const tags={
+ spectrum:'Do you need to distinguish wavelengths or photon energies?',
+ range:'Do you want to measure the distance to an object?',
+ heat:'Is the goal to sense heat or temperature?',
+ count:'Do you need to count individual photons?',
+ mag:'Are you measuring a magnetic field?',
+ diode:'Are you looking for a photodiode or a diode detector?',
+ gain:'Do you need internal amplification for a very faint optical signal?',
+ cooled:'Are you specifically looking for a cooled detector?',
+ portable:'Do you need a compact radiation monitor you can carry?',
+ dose:'Do you want to check radiation dose with a pocket device?',
+ flame:'Are you trying to detect a flame or an electrical spark?',
+ color:'Do you need to identify the color of light?',
+ ambient:'Are you measuring how bright a room looks to a person?',
+ remote:'Are you receiving commands from an infrared remote?',
+ resist:'Should the detector change electrical resistance when illuminated?',
+ power:'Are you measuring the power or envelope of a radio-frequency signal?',
+ sdr:'Do you need to process radio waveforms in software?',
+ antenna:'Are you looking for a directional antenna?',
+ radar:'Do you want to detect objects using radar?',
+ chip:'Are you integrating a radio or field-sensing chip into a circuit?',
+ proximity:'Are you sensing a nearby object through changes in capacitance or inductance?',
+ weather:'Are you measuring atmospheric electricity, such as during a storm?',
+ atomic:'Are you interested in an atomic magnetometer?',
+ tube:'Do you want a vacuum photomultiplier tube?',
+ line:'Does the image need to be captured one line at a time?',
+ position:'Do you want to track the position of a light spot?',
+ ground:'Are you detecting gamma rays indirectly through air showers?'
+}
+for(const [k,q] of Object.entries(tags))trait(q,k,({heat:3,range:2.4,ambient:2.6,color:2,remote:2,flame:2,weather:2,position:2,diode:.46,resist:.4,gain:.65,cooled:.75,chip:.65})[k]||1)
+group('Are you interested in the cosmic microwave background?',/Cosmic/)
+group('Is this instrument part of the James Webb Space Telescope?',/Near infrared (camera|spectrograph|imager)|Mid infrared instrument/)
+group('Do you need a thermal camera core rather than a small temperature array?',/Lepton/)
+group('Is the detector intended for a free-space optical bench setup?',/Free space/)
+group('Do you need a fast silicon PIN detector for a modulated beam?',/Silicon PIN/)
+group('Do you need a large silicon area to collect ultraviolet light?',/Large-area/)
+group('Is the wavelength longer than 1700 nm but still below 2600 nm?',/Extended InGaAs/)
+group('Are you specifically looking for an indium antimonide detector?',/InSb/)
+group('Are you interested in an indium arsenide antimonide detector?',/InAsSb/)
+group('Do you need a photodiode with internal avalanche gain?',/avalanche|MPPC/)
+group('Do you need a multi-pixel silicon photomultiplier?',/MPPC/)
+group('Do you want a radio platform that can also transmit?',/USRP|transceiver/)
+group('Is a pulsed optical time-of-flight sensor what you have in mind?',/time of flight|Time-of-flight/)
+group('Are you specifically looking for a single-zone sensor rated up to four meters?',/Time-of-flight ranging/)
+group('Do you want a superconducting detector?',/Superconducting/)
+group('Do you need a fluxgate magnetometer?',/Fluxgate/)
+group('Do you want to detect light through gas expansion inside a cell?',/Golay/)
+group('Is the signal delivered through a waveguide?',/Waveguide/)
+group('Are you studying sudden bursts of high-energy radiation?',/burst|Burst/)
+group('Does the instrument use a heterodyne receiver?',/Heterodyne/)
+group('Do you need an instrument that measures polarization?',/polarimetric/)
+group('Is this a high-purity germanium detector?',/HPGe/)
+group('Is the sensor based on silicon carbide?',/Silicon carbide/)
+group('Do you want a passive reading of surface temperature without contact?',/thermometer|Thermal sensor|Lepton/,1.75)
+group('Is this for machine vision in an industrial camera?',/machine vision/)
+group('Are you specifically measuring human-perceived color coordinates?',/Tristimulus/)
+group('Is the instrument aboard a high-altitude aircraft?',/Far infrared (polarimetric|spectrometer)/)
+group('Are you looking for an infrared detector made from lead sulfide?',/PbS/)
+group('Do you need a flat panel for X-ray images?',/flat panel/)
+group('Do you want a photon-counting pixel detector for X-ray diffraction?',/Hybrid photon/)
+group('Is the sensor intended to measure magnetic fields using the Hall effect?',/Hall effect/)
+group('Is the device based on inductive sensing?',/Inductance/)
+group('Do you need to measure temperature at just one spot?',/thermometer/,2)
+group('Are you interested in a superconducting or cryogenic bolometer?',/bolometer/)
+group('Do you need a silicon photodiode for precision brightness measurements?',/photometry/)
+group('Is your target a solar probe?',/Solar electric/)
+group('Are you looking for a gamma-ray telescope in orbit?',/Large Area Telescope/)
+group('Is this a burst alert instrument?',/Burst Alert/)
+group('Are you interested in a slitless spectrograph?',/slitless/)
+group('Is it a water Cherenkov detector?',/water Cherenkov/)
+group('Are you looking for an imaging camera for terahertz radiation?',/Terahertz imaging/)
+group('Are you detecting signals with a silicon avalanche diode operated below breakdown?',/avalanche photodiode/)
+group('Do you need to detect several color bands at once?',/Multispectral/)
+group('Are you measuring an energy spectrum using X-ray fluorescence?',/Energy dispersive/)
+group('Are you looking for a CMOS sensor that images shortwave infrared?',/SenSWIR/)
+group('Is the detector a thermal array for mapping a scene?',/Thermal sensor array|Lepton/)
+group('Do you need to measure a light beam using indium gallium arsenide?',/InGaAs/)
+group('Is the target a mid-infrared instrument on a space telescope?',/^Mid infrared instrument/)
+group('Are you looking for a camera to image the sky in near infrared?',/Near infrared camera/)
+group('Do you want a radio receiver with no transmitter?',/Software defined radio receiver/)
+group('Is the light converted to an electrical signal by a photovoltaic infrared detector?',/photovoltaic|InAsSb/,.4)
+group('Do you need a compact radiation spectrometer based on a scintillator?',/Pocket scintillation/)
+const answers=['Yes','No','Don’t know','Probably','Probably not']
+const scale=[1,-1,0,.5,-.5]
+function rank(history,excluded=[]){
+ const scores=db.map((_,i)=>excluded.includes(i)?-Infinity:history.reduce((v,[q,a])=>v+(qs[q].yes[i]?1:-1)*scale[a]*1.56,0))
+ const max=Math.max(...scores)
+ const weights=scores.map(x=>Math.exp(x-max)),sum=weights.reduce((a,b)=>a+b,0)
+ const sorted=weights.map((v,i)=>({p:v/sum,i})).sort((a,b)=>b.p-a.p)
+ let best=-1,gain=0
+ qs.forEach(({yes,weight},q)=>{
+  if(history.some(([id])=>id===q))return
+  let mass=weights.reduce((s,w,i)=>s+(yes[i]?w:0),0)/sum
+  let value=mass*(1-mass)*weight
+  if(value>gain+1e-12){gain=value;best=q}
+ })
+ return {sorted,best,gain}
+}
+function decide(state){
+ const {history,excluded,until}=state
+ const {sorted,best,gain}=rank(history,excluded)
+ const top=sorted[0]
+ const supported=history.some(([q,a])=>scale[a]>0&&qs[q].yes[top.i])
+ const strong=history.filter(([q,a])=>scale[a]!==0).length>=4&&supported&&top.p>=threshold
+ const canAsk=best>=0&&gain>1e-10&&history.length<qs.length
+ const guess=strong&&(history.length>=until||!canAsk)
+ return {top,best,canAsk,guess,sorted}
+}
+// Only definite answers constrain the RF band. Unknown and tentative
+// answers leave the compatible models visible without claiming a fit.
+function waveguide(models,clues){
+ const ranges=models.map(r=>r.s.match(/\d+/g).map(Number))
+ let lo=0,hi=Infinity
+ for(const [cut,a] of clues){
+  if(a===0)lo=Math.max(lo,cut)
+  if(a===1)hi=Math.min(hi,cut)
+ }
+ const possible=models.filter((r,i)=>ranges[i][0]<hi&&ranges[i][1]>=lo)
+ const ends=[...new Set(ranges.flat())].filter(v=>v>lo&&v<hi&&!clues.some(x=>x[0]===v)).sort((a,b)=>a-b)
+ const cut=ends[Math.floor(ends.length/2)]
+ return {possible,cut:clues.length<6&&possible.length>1?cut:null}
+}

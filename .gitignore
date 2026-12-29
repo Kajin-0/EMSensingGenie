@@ -1,1 +1,5 @@
-.openai/\n.DS_Store\n__pycache__/\n*.pyc\n.env*\n
+.openai/
+.DS_Store
+__pycache__/
+*.pyc
+.env*
