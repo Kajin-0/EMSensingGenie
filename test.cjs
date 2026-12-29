@@ -215,7 +215,7 @@ assert.equal(clean,db.length)
 const mean=x=>x.reduce((a,b)=>a+b,0)/x.length
 assert.equal(injected,484)
 assert.equal(recovered,injected)
-assert(mean(cleanTurns)<=768/81&&Math.max(...cleanTurns)<=15&&mean(turns)<=6482/484)
+assert(mean(cleanTurns)<=768/81&&Math.max(...cleanTurns)<=15&&mean(turns)<=6132/484)
 assert(late.length===271&&bad===0&&unanswered===0&&mean(late)<=3498/271)
 console.log({cleanMean:mean(cleanTurns),earlyMean:mean(turns),late:late.length,bad,unanswered,lateMean:mean(late)})
 console.log({clean,min:Math.min(...cleanTurns),max:Math.max(...cleanTurns),injected,recovered,unresolved,incorrect:injected-recovered-unresolved,checks})
