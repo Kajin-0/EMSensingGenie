@@ -1,0 +1,21 @@
+name: Verify 100 sensor applications
+on:
+  push:
+    branches: [qa/stress-100-ci]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: git show HEAD~3:dist/guide.js > baseline.js && node stress.cjs baseline.js
+      - run: node test.cjs && node test-ui.cjs
+      - run: git show 18ada9a0189da29559e2d84947836cc80ddb814a:dist/engine.js > previous.js && node replay.cjs previous.js
