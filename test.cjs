@@ -116,7 +116,7 @@ function walk(prefs,more=false,other=-1){
 const cases=[
  [{picture:1,night:1,dark:1,allow:1,detail:1},'camera'],
  [{picture:1,night:1,dark:1,allow:1,detail:1,build:1},'noir'],
- [{picture:1,night:1,dark:1,allow:-1},'phone'],
+ [{picture:1,night:1,dark:1,allow:-1,lightCheck:1},'phone'],
  [{picture:1,night:1,dark:1,allow:-1,glass:1},undefined],
  [{picture:1,heat:1,phone:1},'phone'],
  [{picture:1,heat:1,build:1,fixed:1},'array'],
@@ -170,4 +170,66 @@ function explore(a,more=false){
 explore({})
 console.log({paths,examples:used.size,checks:cases.length})
 assert.deepEqual([...Object.keys(guides).filter(k=>!used.has(k))],[])
+`)
+
+// Simulate an early misclick, then answer all subsequent questions
+// (including reworded checks) according to the stored group traits.
+eval(script+`
+let unresolved=0,injected=0,recovered=0,checks=0,clean=0,cleanTurns=[]
+for(const [target,g] of db.entries()){
+ for(let inject=-1;inject<6;inject++){
+  const s={history:[],excluded:[],checked:[],until:0}
+  let wrong=false
+  for(let turn=0;turn<25;turn++){
+   const d=decide(s),review=reviewQuestion(s,d)
+   if(!review&&d.guess){
+    if(inject===-1){assert.equal(d.top.i,target);clean++;cleanTurns.push(turn)}
+    if(wrong){injected++;recovered+=Number(d.top.i===target)}
+    break
+   }
+   assert(review||d.canAsk)
+   const q=review?.index??d.best
+   let a=+!qs[q].yes[target]
+   if(!review||review.probe){
+    assert(!s.history.some(([key])=>key===q))
+    if(s.history.length===inject){a=1-a;wrong=true}
+   }else{
+    assert(!s.checked.includes(q));checks++
+   }
+   if(review)recordReview(s,review,a)
+   else s.history.push([q,a])
+   assert(s.checked.length<=2)
+   if(turn===24){assert(wrong);injected++;unresolved++;break}
+  }
+ }
+}
+assert.equal(clean,db.length)
+assert(injected>450&&recovered/injected>.9)
+console.log({clean,min:Math.min(...cleanTurns),max:Math.max(...cleanTurns),injected,recovered,unresolved,incorrect:injected-recovered-unresolved,checks})
+assert.deepEqual(possibilities(decide({history:[],excluded:[],until:0}),[]),[])
+const s={history:[[lightId,1],[heatId,0]],excluded:[],checked:[],until:0}
+const review=reviewQuestion(s,decide(s))
+assert.equal(review.index,lightId)
+recordReview(s,review,0)
+assert.deepEqual(s.history,[[lightId,0],[heatId,0]])
+assert(!reviewQuestion(s,decide(s)))
+`)
+eval(fs.readFileSync('dist/guide.js','utf8')+`
+const empty={picture:-1,presence:-1,temperature:-1,light:-1,airQuality:-1,magnet:-1,wireless:-1,touch:-1}
+assert.equal(advise(empty).retry,true)
+assert.equal(advise(empty,false,true).q,'warmth')
+assert.equal(advise({...empty,warmth:1,spot:1,glass:-1,build:-1},false,true).opts[0].key,'thermo')
+const glass={picture:1,night:1,heat:1,glass:1}
+assert.equal(advise(glass).q,'mountCheck')
+assert(!advise({...glass,mountCheck:-1}).opts.length)
+assert(advise({...glass,mountCheck:1}).q)
+const conflict={picture:-1,presence:-1,temperature:1,air:-1,spot:-1}
+assert.equal(advise(conflict).q,'warmCheck')
+assert.equal(advise({...conflict,warmCheck:1,glass:-1,build:1,fixed:1,phone:-1}).opts[0].key,'array')
+const stop={picture:-1,presence:1,distance:1,far:1,continuous:1}
+assert(advise(stop).stability===1&&advise(stop).extra)
+assert(advise(stop,true).q)
+const partial={picture:-1,presence:1,distance:1,far:-1,continuous:1}
+assert(advise(partial).q)
+console.log('Adaptive stop, continued search and rephrasing tests passed')
 `)

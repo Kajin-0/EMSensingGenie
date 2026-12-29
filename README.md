@@ -11,6 +11,7 @@ Rebuild with Python 3 and run the tests with Node.js 22 or newer.
 ```sh
 python3 compile.py
 node test.cjs
+node test-ui.cjs
 python3 -m http.server 8080 --directory dist
 ```
 
@@ -44,13 +45,17 @@ The family engine uses 104 questions across 81 groups. An equal prior per group 
 
 The first guess requires at least four informative clues, positive support and 86% of normalized group weight. This is a heuristic threshold. It has no calibration against real customers.
 
+Before committing to a group, the engine can ask an independent question if one answer carries a close decision. It also recalculates scores with one clue omitted at a time. A conflicting clue that suppresses a strong candidate can trigger a rephrased question. After 11 clues the engine can also simulate a reversal to select a follow-up. Only the user can change an answer. Each clue can be reviewed once, up to two per session. A negative answer about light followed by interest in heat gets an explicit infrared clarification. Uncertain searches pause after 20 group clues and every five thereafter, with links to plausible groups when available.
+
 The second stage builds numeric thresholds and category questions from the known model traits. A definite mismatch removes the candidate from the shortlist. Probably and Probably not change rank without excluding a part. Missing values stay neutral. After seven model questions, the finder can show an example and offer additional questions. Model picks refer to the characterized subset. The waveguide path uses separate frequency intervals and retains overlapping models.
 
 Keep going asks for more evidence. Try another model excludes a single example. Wrong guess excludes the group. Back restores the last state. Nothing is learned or transmitted across sessions.
 
 ## Regression coverage
 
-Simulated consistent answers recovered 81 of 81 groups. Skipping every fourth answer recovered 70 of 81. Within known groups, 315 of 367 models reached a unique pick within seven questions and 52 remained unresolved. These are synthetic consistency checks using stored traits. They do not estimate real-world selection accuracy.
+With rechecks enabled, consistent simulated answers took 5–15 questions to identify all 81 groups before model refinement. In 484 simulations, one of the first six distinct answers was inverted and later answers followed catalog traits. Within 25 prompts, 465 reached the intended group, 17 guessed another group and two were unresolved. This measures recovery from a single error under ideal follow-up conditions. Persistent misunderstandings and incomplete product coverage can still lead to poor suggestions.
+
+The baseline scoring tests without review using simulated consistent answers recovered 81 of 81 groups. Skipping every fourth answer recovered 70 of 81. Within known groups, 315 of 367 models reached a unique pick within seven questions and 52 remained unresolved. These are synthetic consistency checks using stored traits. They do not estimate real-world selection accuracy.
 
 The tests also sweep 1,651 integer frequencies from 50 through 1,700 GHz, exercise missing values and tentative answers, and replay three fixed paths for two thermal arrays and a filtered InAsSb detector.
 
@@ -58,11 +63,11 @@ The tests also sweep 1,651 integer frequencies from 50 through 1,700 GHz, exerci
 
 The default guide starts with the job and keeps the five-answer format. It ranks up to three relevant examples from 39 products and development boards in [guide.js](dist/guide.js). Each has a link, use case and practical limitation. The sensor library searches both collections. The CSV covers the technical catalog only.
 
-Answers route the session to a task. Within a task, explicit constraints filter options and weighted preferences change the order. Tentative answers follow the corresponding branch and carry half weight in numerical comparisons. The order is a curated recommendation, with no probability, sales commission or live price data. Some tasks have only one suitable example. When a setup rules out the available options, the guide explains the conflict. Narrow it down asks additional questions where available.
+Answers route the session to a task. Within a task, explicit constraints filter options and weighted preferences change the order. Tentative answers follow the corresponding branch and carry half weight in numerical comparisons. The order is a curated recommendation, with no probability, sales commission or live price data. Some tasks have only one suitable example. When a setup rules out the available options, the guide explains the conflict. The guide asks about physical constraints first. It enumerates yes/no completions of the remaining preferences and selects the question that reduces uncertainty about the leading product most. It can stop if the current pick wins at least 85% of those completions, rising to 96% after two or more uncertain clues. These fractions describe the decision rules only. Keep going requests another question where available. Try another approach revisits the job using concrete everyday examples while preserving setup preferences.
 
 Identify a detector switches to the full technical finder. Both modes keep their own answers in memory until restart or page reload.
 
-The application tests cover 27 specific scenarios, all binary paths including refinements, and skipped or tentative clues. These tests check decision logic. Hardware suitability still depends on actual site conditions.
+The application tests cover 27 specific scenarios, all binary paths including refinements, and skipped or tentative clues. The lightweight UI test uses a simulated DOM to check continuation, infrared correction, mode switching and undo. Hardware suitability still depends on actual site conditions.
 
 ### Additional reading
 

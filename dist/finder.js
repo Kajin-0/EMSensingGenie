@@ -34,7 +34,7 @@ $('#help').onclick=()=>$('#about').showModal()
 for(const btn of document.querySelectorAll('.close'))btn.onclick=()=>btn.closest('dialog').close()
 $('#export').textContent='Catalog CSV';$('#export').href='Photon-Genie.csv'
 let state,undo=[]
-function start(technical=false){state={technical,clues:{},more:false,history:[],excluded:[],until:0,bands:{},details:{},avoid:{},extra:{}};undo=[];draw()}
+function start(technical=false){state={technical,clues:{},more:false,deep:false,checked:[],history:[],excluded:[],until:0,bands:{},details:{},avoid:{},extra:{}};undo=[];draw()}
 $('#restart').onclick=()=>start(state.technical)
 modeButton.onclick=()=>change(()=>{state.technical=!state.technical})
 function change(fn){undo.push(structuredClone(state));fn();draw()}
@@ -55,7 +55,9 @@ function draw(){
  if(!state.technical)return guideScreen()
 
  const {history,excluded}=state
- const {top,best,canAsk,guess}=decide(state)
+ const decision=decide(state)
+ const {top,best,canAsk,guess}=decision
+ const review=reviewQuestion(state,decision)
  const i=top.i,[band,name,t,models]=db[i]
  const all=rows.filter(r=>r.i===i)
  const wave=guess&&name.startsWith('Waveguide')
@@ -64,9 +66,13 @@ function draw(){
  const detail=state.details[i]||[]
  const avoid=state.avoid[i]||[]
  const focus=narrow(all,detail,avoid)
- const number=history.length+Object.values(state.details).flat().length+Object.values(state.bands).flat().length+1
+ const number=history.length+state.checked.length+Object.values(state.details).flat().length+Object.values(state.bands).flat().length+1
  const askMore=focus.next&&(!focus.exact||detail.length<(state.extra[i]||0))&&detail.length<(state.extra[i]||7)
- if(guess&&!wave&&all.length>1&&askMore){
+ if(review){
+  expression(1)
+  screen(review.probe?'Question '+number:'Let me check',review.label,(review.hint?'<p class="hint">'+review.hint+'</p>':'')+'<div class="choices"></div>')
+  answers.forEach((label,a)=>act(label,()=>change(()=>recordReview(state,review,a)), $('.choices')))
+ }else if(guess&&!wave&&all.length>1&&askMore){
   expression(1)
   screen('Question '+number,promptFor(focus.next),'<div class="choices"></div>')
   answers.forEach((label,a)=>act(label,()=>change(()=>{state.details[i]=[...detail,{...focus.next,a}]}),$('.choices')))
@@ -103,7 +109,11 @@ function draw(){
   if(all.length>1)act('See all '+all.length+' examples',()=>openLibrary(i))
  }else if(!canAsk||history.length>=Math.max(20,state.until)&&history.length%5===0){
   expression(1)
-  screen('Still thinking','I’m not sure yet.','<p>There isn’t enough evidence for a clear match.</p>')
+  const options=possibilities(decision,history)
+  screen('Still thinking','I’m not sure yet.',options.length?
+   '<p>These groups fit some of your clues. You can explore their examples.</p>':
+   '<p>There isn’t enough evidence for a clear match.</p>')
+  for(const option of options)act(db[option.i][1],()=>openLibrary(option.i))
   if(canAsk)act('Keep going',()=>change(()=>{state.until=history.length+5}))
   act('View library',()=>openLibrary())
  }else{
@@ -115,21 +125,28 @@ function draw(){
 }
 function guideScreen(){
  const {clues,more}=state
- const {q,task,opts,note,extra}=advise(clues,more)
+ const {q,task,opts,note,extra,review,hint:context,cautious}=advise(clues,more,state.deep)
  const n=Object.keys(clues).length
  if(q){
   expression(n%3===0?0:1)
-  const hint=n===0?'Think of a job you want a sensor to do.':q==='build'?'Choose No if you want something ready to use.':''
-  screen('Question '+(n+1),prompts[q],(hint?'<p class="hint">'+hint+'</p>':'')+'<div class="choices"></div>')
-  answers.forEach((label,a)=>act(label,()=>change(()=>{clues[q]=scale[a]}),$('.choices')))
+  const hint=context||(n===0?'Think of a job you want a sensor to do.':q==='build'?'Choose No if you want something ready to use.':'')
+  screen(review?'Let me check':'Question '+(n+1),prompts[q],(hint?'<p class="hint">'+hint+'</p>':'')+'<div class="choices"></div>')
+  answers.forEach((label,a)=>act(label,()=>change(()=>{clues[q]=scale[a];state.more=false}),$('.choices')))
  }else{
   expression(opts.length?2:1)
   panel.classList.add('results')
-  const title=opts.length>1?'My suggestions':opts.length?'My suggestion':'Let’s check the setup'
+  const title=cautious?'A close call':opts.length>1?'My suggestions':opts.length?'My suggestion':'Let’s check the setup'
   const items=opts.map(r=>'<li><div>'+link(r,r.name)+'<span class="kind">'+(r.build?'DIY':r.key==='sdr'?'USB receiver':r.key==='gas'?'Professional':'Ready to use')+'</span></div><p>'+r.why+'</p><p class="limit">'+r.limit+(r.when?' '+r.when:'')+'</p></li>').join('')
   screen(task,title,(note?'<p class="advice">'+note+'</p>':'')+(items?'<ol>'+items+'</ol>':''))
-  if(extra&&!more&&opts.length)act('Narrow it down',()=>change(()=>{state.more=true}))
-  if(!opts.length)act('Try technical questions',()=>change(()=>{state.technical=true}))
+  if(extra&&opts.length)act('Keep going',()=>change(()=>{state.more=true}))
+  if(!state.deep)act(opts.length?'Try another approach':'Keep going',()=>change(()=>{
+   state.deep=true
+   state.more=false
+   // Retain practical constraints but let the new task replace a mistaken branch.
+   const retain=['build','outside','glass','phone','night','dark','allow','detail']
+   state.clues=Object.fromEntries(Object.entries(clues).filter(([k])=>retain.includes(k)))
+  }))
+  if(!opts.length||state.deep&&!extra)act('Try technical questions',()=>change(()=>{state.technical=true}))
 
  }
  if(undo.length)act('Back',()=>{state=undo.pop();draw()})

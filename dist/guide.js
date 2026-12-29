@@ -7,7 +7,7 @@ const prompts={
  dark:'Could it be completely dark, with no light at all?',
  allow:'Can you light the scene, even with invisible infrared light?',
  detail:'Do you need to recognize small details, like markings or faces?',
- glass:'Will the camera have to look through a closed window?',
+ glass:'Will there be a closed window between the sensor and the target?',
  fast:'Will the subject move quickly, like a spinning wheel?',
  outside:'Will it be used outdoors?',
  build:'Are you comfortable wiring a sensor to a small computer and writing some code?',
@@ -93,11 +93,10 @@ Object.assign(prompts,{
  sunlight:'Could bright sunlight shine directly on the sensor?',
  fine:'Do you need to tell apart very similar shades?',
 })
-function advise(a,more=false){
+function route(a){
  const yes=k=>a[k]>0, no=k=>a[k]<0
  const ask=(...keys)=>keys.find(k=>k&&!(k in a))
- let task,required,extra=[],note='',opts=[]
- const offer=(id,score,when='')=>opts.push({...guides[id],score,when})
+ let task,required,extra=[]
  const choose=(name,requiredKeys,extraKeys=[])=>{task=name;required=requiredKeys;extra=extraKeys}
  let q=ask('picture')
  if(q)return {q}
@@ -141,9 +140,13 @@ function advise(a,more=false){
    break
   }
  }
- if(!task)return {task:'More clues needed',opts:[],note:'I haven’t identified the task yet. Go back to change a clue or try the full detector finder.'}
- q=ask(...required,...(more?extra:[]))
- if(q)return {q}
+ if(!task)return {miss:true}
+ return {task,required:required.filter(Boolean),extra:extra.filter(Boolean)}
+}
+function recommend(task,a){
+ const yes=k=>a[k]>0, no=k=>a[k]<0
+ let note='',opts=[]
+ const offer=(id,score,when='')=>opts.push({...guides[id],score,when})
  const v=k=>a[k]||0
  switch(task){
   case 'Cameras':{
@@ -224,6 +227,120 @@ function advise(a,more=false){
  for(const r of opts)r.score+=(r.build?1:-1)*3*v('build')
  opts.sort((a,b)=>b.score-a.score)
  if(no('build')&&opts.length&&opts.every(r=>r.build))note+=(note?' ':'')+'The options I found need electronics work. Look for a finished device using the same sensing method.'
- return {task,opts:opts.slice(0,3),note,extra:!!ask(...extra)}
+ return {task,opts:opts.slice(0,3),note}
 }
 product('outdoor','Philips Hue Outdoor Motion Sensor','https://www.philips-hue.com/en-us/p/hue-outdoor-motion-sensor/046677570989',false,'Triggers outdoor lighting when someone walks past, even at night.','Requires a Hue Bridge. It detects movement, so it can miss a person who stays still.')
+
+// Each unfinished setup is evaluated both ways. The vote distribution
+// estimates stability of the first pick, not a chance of success in use.
+function lookAhead(task,a,keys){
+ const votes=new Map(), splits=keys.map(()=>[new Map(),new Map()])
+ const total=2**keys.length
+ for(let mask=0;mask<total;mask++){
+  const sample={...a}
+  keys.forEach((k,j)=>sample[k]=(mask>>j)&1?1:-1)
+  const id=recommend(task,sample).opts[0]?.key||'none'
+  votes.set(id,(votes.get(id)||0)+1)
+  splits.forEach((pair,j)=>{
+   const half=pair[(mask>>j)&1]
+   half.set(id,(half.get(id)||0)+1)
+  })
+ }
+ const entropy=(m,n)=>[...m.values()].reduce((s,x)=>s-x/n*Math.log2(x/n),0)
+ const h=entropy(votes,total)
+ const scores=splits.map(pair=>h-pair.reduce((s,m)=>s+.5*entropy(m,total/2),0))
+ const first=recommend(task,a).opts[0]?.key||'none'
+ const stability=(votes.get(first)||0)/total
+ const next=keys[scores.indexOf(Math.max(...scores))]
+ return {stability,next}
+}
+Object.assign(prompts,{
+ warmCheck:'Would a map of warm and cool areas help, even if it looks nothing like a photograph?',
+ lightCheck:'Would seeing a warm outline be enough without colors or fine markings?',
+ mountCheck:'Could you put the sensor on the same side of the window as the target?',
+ motionOnly:'Would a simple alert when something moves be useful instead of an image?',
+ warmth:'Would you like to check how hot a surface is without touching it?',
+ scene:'Would you like to spot an animal or person in the dark?',
+ opening:'Is detecting a door opening or an object passing by enough?',
+ brightness:'Would you like a lamp to turn on when a room gets dark?',
+ airCheck:'Are you checking how fresh the air in a room is?',
+ signalCheck:'Are you looking for an invisible signal from a remote, a card or a radio?',
+ surfaceCheck:'Is the warmth coming from an object rather than the surrounding air?',
+ rangeCheck:'Would a number in centimeters or feet help more than an alert?',
+
+ colorCheck:'Would you like to sort objects by their color?',
+ stillCheck:'Do you want the lights to stay on when someone sits quietly?'
+})
+// These are fresh everyday descriptions, used only after the first pass
+// has no supported task or the user explicitly dismisses a suggestion.
+const rescue=[
+ ['warmth',{picture:-1,presence:-1,temperature:1,air:-1}],
+ ['scene',{picture:1,night:1}],
+ ['opening',{picture:-1,presence:1}],
+ ['brightness',{picture:-1,presence:-1,temperature:-1,light:1,uv:-1,color:-1}],
+ ['airCheck',{picture:-1,presence:-1,temperature:-1,light:-1,airQuality:1,methane:-1}],
+ ['signalCheck',{picture:-1,presence:-1,temperature:-1,light:-1,airQuality:-1,magnet:-1,wireless:1}]
+]
+function discover(raw,deep=false){
+ const a={...raw}
+ let r=route(a)
+ if(!deep)return {a,r}
+ for(const [q,correction] of rescue){
+  if(!(q in raw))return {a,r:{q,hint:'Let’s try a different way of describing the job.'}}
+  if(raw[q]>0){
+   Object.assign(a,correction)
+   return {a,r:route(a)}
+  }
+ }
+ return {a,r:{miss:true}}
+}
+function advise(raw,more=false,deep=false){
+ const {a,r}=discover(raw,deep)
+ if(r.miss)return {task:'More clues needed',opts:[],retry:!deep,note:deep?'I’m still unsure. Try the technical finder or change a clue.':'I haven’t found a clear match yet. I can try a few everyday examples.'}
+ if(r.q||r.opts)return r
+ const {task,required,extra}=r
+ const check=(q,hint)=>({q,hint,review:true})
+ // Clarifications replace the ambiguous interpretation for this turn.
+ // Never multiply two answers about the same fact.
+ if(task==='Surface temperature'&&a.picture<0&&a.spot<0){
+  if(!('warmCheck' in a))return check('warmCheck','You can compare temperatures across a scene without a regular camera.')
+  if(a.warmCheck>0)return advise({...a,picture:1,night:0,heat:1},more,false)
+  else if(a.warmCheck<0)return {task,opts:[],retry:true,note:'A spot reading and a heat map both seem unsuitable. Let’s try another way to describe the measurement.'}
+ }
+ if((task==='Surface temperature'||task==='Heat maps')&&a.glass>0){
+  if(!('mountCheck' in a))return check('mountCheck','Ordinary glass blocks the heat signal these sensors use.')
+  if(a.mountCheck>0)return advise({...a,glass:-1},more,false)
+ }
+ if(task==='Cameras'&&a.dark>0&&a.allow<0&&a.heat<=0&&a.glass<=0){
+  if(!('lightCheck' in a))return check('lightCheck','Without any light, a normal camera can’t show fine details.')
+  if(a.lightCheck>0){a.detail=-1;a.heat=1}
+  if(a.lightCheck<0){
+   if(!('motionOnly' in a))return check('motionOnly','You can detect movement in darkness without making a picture.')
+   if(a.motionOnly>0)return advise({...a,picture:-1,presence:1,distance:-1,door:-1,cross:-1},more,false)
+   return {task,opts:[],retry:true,note:'These cameras need light or a heat pattern. Change the lighting or reconsider what you need to see.'}
+  }
+ }
+ const clarify=[
+  ['Surface temperature','air','surfaceCheck',-1],
+  ['Motion and presence','distance','rangeCheck',1],
+  ['Motion and presence','still','stillCheck',1],
+  ['Brightness','color','colorCheck',1]
+ ]
+ for(const [topic,key,q,sign] of clarify){
+  if(task!==topic||!(key in a)||Math.abs(a[key])===1)continue
+  if(!(q in a))return check(q,'This could change which sensor I suggest.')
+  if(a[q]!==0)return advise({...a,[key]:sign*Math.sign(a[q])},more,false)
+ }
+ const keys=[...new Set([...required,...extra])].filter(k=>!(k in a))
+ const hard=required.find(k=>!(k in a)&&['glass','dark','allow','outside','continuous','far','gap','spot'].includes(k))
+ if(hard)return {q:hard}
+ const result=recommend(task,a)
+ if(!result.opts.length)return {...result,retry:true}
+ const {next,stability}=lookAhead(task,a,keys)
+ const uncertain=Object.values(raw).filter(x=>Math.abs(x)<1).length
+ const cutoff=uncertain>=2 ? .96 : .85
+ if(next&&(more||stability<cutoff))return {q:next}
+ if(uncertain>=3&&result.opts.length>1&&result.opts[0].score-result.opts[1].score<=1)
+  result.cautious=true
+ return {...result,extra:!!next,stability}
+}

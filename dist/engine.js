@@ -116,11 +116,12 @@ group('Are you measuring gas absorption with a narrow infrared filter?',/InAsSb/
 trait('Do you need an instrument that separates shortwave infrared light into a spectrum?',(b,f)=>b==='SWIR'&&f.includes('Miniature'))
 const answers=['Yes','No','Don’t know','Probably','Probably not']
 const scale=[1,-1,0,.5,-.5]
-function rank(history,excluded=[]){
+function rank(history,excluded=[],scoreOnly=false){
  const scores=db.map((_,i)=>excluded.includes(i)?-Infinity:history.reduce((v,[q,a])=>v+(qs[q].yes[i]?1:-1)*scale[a]*1.56,0))
  const max=Math.max(...scores)
  const weights=scores.map(x=>Math.exp(x-max)),sum=weights.reduce((a,b)=>a+b,0)
  const sorted=weights.map((v,i)=>({p:v/sum,i})).sort((a,b)=>b.p-a.p)
+ if(scoreOnly)return {sorted}
  let best=-1,gain=0
  qs.forEach(({yes,weight},q)=>{
   if(history.some(([id])=>id===q))return
@@ -153,4 +154,117 @@ function waveguide(models,clues){
  const ends=[...new Set(ranges.flat())].filter(v=>v>lo&&v<hi&&!clues.some(x=>x[0]===v)).sort((a,b)=>a-b)
  const cut=ends[Math.floor(ends.length/2)]
  return {possible,cut:clues.length<6&&possible.length>1?cut:null}
+}
+
+// Only review questions with an equivalent, less technical wording.
+// A correction replaces evidence and never contributes an extra vote.
+const secondLook=new Map()
+function rephrase(prefix,label){
+ const index=qs.findIndex(q=>q.label.startsWith(prefix))
+ if(index<0)throw Error('Missing question: '+prefix)
+ secondLook.set(index,label)
+}
+rephrase('Are you trying to detect light','Should I include invisible light, such as the heat a warm object gives off?')
+rephrase('Are you measuring infrared radiation','Could the signal be warmth from an object or invisible light like a TV remote uses?')
+rephrase('Do you want to form an image','Would it help to see where the signal is strongest across a scene?')
+rephrase('Are you looking for a particular scientific','Are you trying to identify a named telescope or research mission instrument?')
+rephrase('Do you want to measure the distance','Do you want to know how far away the target is?')
+rephrase('Is the goal to sense heat','Are you trying to find hot or cold objects or take a temperature reading?')
+rephrase('Is the light visible','Could you see this kind of light with your eyes?')
+rephrase('Are you measuring a magnetic','Are you trying to pick up the field of a magnet or the Earth?')
+rephrase('Do you need to distinguish wavelengths','Do you want a breakdown of how much signal there is at different colors or energies?')
+rephrase('Are you detecting X-rays','Are you working with the kind of radiation used in X-ray images or emitted by radioactive sources?')
+rephrase('Do you need to measure temperature at just one spot','Would one temperature reading cover the area you care about?')
+rephrase('Are you interested in longwave infrared','Should I look for the band that thermal cameras commonly use around room temperature?')
+rephrase('Are you measuring how bright','Do you want the brightness of a space in lux, as a person would perceive it?')
+rephrase('Do you want to track the position','Are you following a dot of light as it moves across a surface?')
+rephrase('Do you need to identify the color','Does telling one color from another matter for your task?')
+rephrase('Do you need a thermal camera core','Do you need a detailed thermal camera image instead of a coarse grid of temperatures?')
+rephrase('Do you need to measure a light beam','Would an indium gallium arsenide light sensor suit your beam?')
+rephrase('Are you detecting ultraviolet','Is the signal ultraviolet, like the part of sunlight associated with sunburn?')
+rephrase('Are you trying to detect a flame','Would you like to notice a flame or a spark as it appears?')
+rephrase('Are you looking for a photodiode','Should a diode convert the incoming signal into an electrical reading?')
+rephrase('Do you need to detect several color','Do you need separate readings for multiple colors at the same time?')
+rephrase('Are you specifically measuring human-perceived','Should the result be color coordinates based on human vision?')
+rephrase('Are you working in the shortwave','Does the source operate in the shortwave infrared band used by telecom lasers?')
+rephrase('Is the signal a radio','Should I include radio waves, microwaves and millimeter-wave signals?')
+rephrase('Do you want a radio platform','Does the receiver also need to send radio signals?')
+rephrase('Are you sensing an electric','Is the electric or magnetic field you care about constant or slowly varying?')
+rephrase('Is the source an X-ray','Are you trying to pick up X-rays?')
+const lightId=qs.findIndex(q=>q.label.startsWith('Are you trying to detect light'))
+const lightBands=['Is the light visible','Are you detecting ultraviolet','Are you measuring infrared radiation'].map(p=>qs.findIndex(x=>x.label.startsWith(p)))
+const heatId=qs.findIndex(q=>q.label.startsWith('Is the goal to sense heat'))
+function reviewQuestion(s,decision){
+ const {history,excluded,checked=[]}=s
+ const votes=new Map(history)
+ const val=q=>scale[votes.get(q)]
+ if(checked.length>=2)return null
+ if(val(lightId)<0&&!checked.includes(lightId)){
+  if(val(heatId)>0)return {index:lightId,label:secondLook.get(lightId),hint:'A sensor can read heat from a distance without seeing anything bright.'}
+  if(history.length>=2&&!votes.has(heatId)&&!decision.guess)
+   return {index:heatId,label:'Would you like to sense warmth from a distance?',probe:true}
+ }
+ if(history.length<4)return null
+ if(val(lightId)>0&&lightBands.every(k=>val(k)<0)){
+  const missed=lightBands.find(k=>!checked.includes(k))
+  if(missed!=null)return {index:missed,label:secondLook.get(missed),hint:'We haven’t found the kind of light yet. Let’s check this one.'}
+ }
+ let best=null,importance=0
+ for(const [q,a] of history){
+  if(checked.includes(q)||!secondLook.has(q)||!scale[a])continue
+  const other=rank(history.filter(([k])=>k!==q),excluded,true).sorted[0]
+  if(other.p<.72||qs[q].yes[other.i]===(scale[a]>0))continue
+  const before=decision.sorted.find(x=>x.i===other.i).p
+  const loss=other.p-before
+  if(loss>.15&&loss>importance){
+   importance=loss
+   best={index:q,label:secondLook.get(q),hint:'This detail could change my suggestion.'}
+  }
+ }
+ // If the search stalls, test a hypothetical reversed answer. This only
+ // selects a clarification. A reversal is never applied automatically.
+ if(!best&&!decision.guess&&history.length>=11&&decision.top.p<.86){
+  let improvement=.28
+  for(const [q,a] of history){
+   if(!secondLook.has(q)||checked.includes(q)||Math.abs(scale[a])!==1)continue
+   const flip=history.map(([k,v])=>[k,k===q?1-v:v])
+   const rival=rank(flip,excluded,true).sorted[0]
+   const delta=rival.p-decision.top.p
+   if(flip.filter(([k,v])=>k!==q&&scale[v]>0&&qs[k].yes[rival.i]).length>=2&&rival.p>.64&&delta>improvement){
+    improvement=delta
+    best={index:q,label:secondLook.get(q),hint:'Let’s double-check one clue before I narrow this down.'}
+   }
+  }
+ }
+ // When a single answer tips a close result, ask an independent question
+ // about the two plausible groups. Do this only once per proposed group.
+ if(!best&&decision.guess&&decision.top.p<.96&&!(s.probed||[]).includes(decision.top.i)){
+  let weakest=.5,probe
+  for(const [q,a] of history){
+   if(!scale[a]||checked.includes(q))continue
+   const alternative=rank(history.filter(([k])=>k!==q),excluded,true)
+   const support=alternative.sorted.find(x=>x.i===decision.top.i).p
+   if(support>weakest)continue
+   const rival=alternative.sorted.find(x=>x.i!==decision.top.i)
+   if(!rival||rival.p<.09)continue
+   const distinguishing=qs.map((x,i)=>({x,i})).filter(({x,i})=>!votes.has(i)&&x.yes[rival.i]!==x.yes[decision.top.i])
+     .sort((a,b)=>b.x.weight-a.x.weight)[0]
+   if(!distinguishing)continue
+   weakest=support
+   probe={index:distinguishing.i,label:distinguishing.x.label,probe:true,group:decision.top.i}
+  }
+  if(probe)return probe
+ }
+ return best
+}
+function recordReview(s,request,a){
+ if(request.probe){if(request.group!=null)(s.probed??=[]).push(request.group);s.history.push([request.index,a]);return}
+ const entry=s.history.find(([id])=>id===request.index)
+ entry[1]=a
+ s.checked.push(request.index)
+}
+
+function possibilities(decision,history){
+ return decision.sorted.filter(({p,i})=>p>=.08&&
+  history.some(([q,a])=>scale[a]>0&&qs[q].yes[i])).slice(0,3)
 }
