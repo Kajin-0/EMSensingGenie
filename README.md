@@ -1,0 +1,55 @@
+# EM Sensing Genie
+
+Photon Genie is a static, five-answer sensor finder. The browser selects the questions and scores the answers locally. No server-side database, account, tracking script, API key or runtime model is required.
+
+## Run or deploy
+
+Open `dist/index.html` locally or serve the contents of `dist/` on any static host. The downloadable CSV loads only on request.
+
+Rebuild with Python 3 and run the tests with Node.js 22 or newer.
+
+```sh
+python3 compile.py
+node test.cjs
+python3 -m http.server 8080 --directory dist
+```
+
+## Catalog
+
+- [Source catalog](source/Photon-Genie.csv) contains 631 hardware, series and research instrument entries. Each row has a reference. The band is the main application band and may cover only part of a device's response.
+- [Model traits](source/traits.json) maps 367 identifiers to 2,863 typed values. Each model uses its catalog reference. Empty fields indicate unknown or inapplicable values. The original high-resolution genie artwork lives in the same directory.
+- [Compiled CSV](dist/Photon-Genie.csv) joins both sources. Edit the source files and rebuild. Identifiers must be unique. Keep the reference aligned with every trait you add.
+- [Model question definitions](dist/models.js) contain the display names and units. The three WebP files are compressed versions of the original generated portraits.
+
+### Units
+
+| Fields | Meaning |
+|---|---|
+| low, high, peak, filter, resolution | Response limits, peak, filter center and typical spectrometer FWHM in nm |
+| width, height, diameter, tube | Active dimensions or tube diameter in mm |
+| pitch | Pixel pitch in micrometers |
+| horizontal, vertical, cells, pixels | Image dimensions in pixels, microcell count or spectrometer pixel count |
+| fov, bits, channels, stages | Field of view in degrees, output bits, channel count, dynode stages |
+| mhz, carrier | Typical cutoff in MHz and IR carrier in kHz |
+| rise, transit, quench | Typical rise and transit times in ns, minimum quench time in ms |
+| dark, leak, anode | Maximum dark counts per second, maximum dark current in pA and typical anode dark current after 30 minutes in nA |
+| response, cap, breakdown | Typical responsivity in A/W at the specified wavelength, capacitance in pF and breakdown voltage in V |
+| housing, package, window, cathode, electrode, cooling, view, agc, family | Categorical construction, operation and series labels |
+
+Specifications may be measured at different wavelengths, temperatures, bias voltages and loads. Confirm conditions and compatibility in the linked technical documentation. The library includes historical hardware, series and scientific instruments. Inclusion does not imply availability, endorsement or suitability.
+
+## How matching works
+
+The family engine uses 104 questions across 81 groups. An equal prior per group avoids favoring a manufacturer with many package variants. Each definite answer adds or subtracts 1.56 from the log score. Tentative answers use half that weight. Don’t know carries zero weight. A question's selection priority is proportional to the product of the weight on each side of the split, adjusted to favor application questions.
+
+The first guess requires at least four informative clues, positive support and 86% of normalized group weight. This is a heuristic threshold. It has no calibration against real customers.
+
+The second stage builds numeric thresholds and category questions from the known model traits. A definite mismatch removes the candidate from the shortlist. Probably and Probably not change rank without excluding a part. Missing values stay neutral. After seven model questions, the finder can show an example and offer additional questions. Model picks refer to the characterized subset. The waveguide path uses separate frequency intervals and retains overlapping models.
+
+Keep going asks for more evidence. Try another model excludes a single example. Wrong guess excludes the group. Back restores the last state. Nothing is learned or transmitted across sessions.
+
+## Regression coverage
+
+Simulated consistent answers recovered 81 of 81 groups. Skipping every fourth answer recovered 70 of 81. Within known groups, 315 of 367 models reached a unique pick within seven questions and 52 remained unresolved. These are synthetic consistency checks using stored traits. They do not estimate real-world selection accuracy.
+
+The tests also sweep 1,651 integer frequencies from 50 through 1,700 GHz, exercise missing values and tentative answers, and replay three fixed paths for two thermal arrays and a filtered InAsSb detector.

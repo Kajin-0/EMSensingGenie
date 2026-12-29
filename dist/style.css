@@ -38,3 +38,4 @@ input,select{width:100%;font:inherit;padding:12px;margin-bottom:8px;background:#
 @media(max-width:760px){header{min-height:62px}strong{font-size:20px}nav{gap:13px;font-size:13px}main{flex-direction:column;justify-content:center;padding:6px 0 12px}.portrait{width:min(72vw,32svh);flex:none}section{width:100%}h1{font-size:clamp(25px,6vw,32px);margin:10px auto 18px}.choices button{font-size:17px;height:46px}.actions{margin-top:8px}small,footer{font-size:11px}footer{min-height:48px}}
 @media(max-width:360px){strong{font-size:17px}nav{font-size:12px;gap:10px}}
 @media(prefers-reduced-motion:reduce){img{transition:none}}
+.spec{color:#efe8ff}.note{font-size:14px}.rows a{width:100%;font-size:16px}

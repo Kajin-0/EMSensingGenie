@@ -1,0 +1,3599 @@
+{
+  "C10082CA": {
+    "cooling": "Non-cooled",
+    "high": 800,
+    "low": 200,
+    "pixels": 2048,
+    "resolution": 4
+  },
+  "C10082MD": {
+    "cooling": "Non-cooled",
+    "high": 800,
+    "low": 200,
+    "pixels": 1024,
+    "resolution": 4
+  },
+  "C10083CA": {
+    "cooling": "Non-cooled",
+    "high": 1000,
+    "low": 320,
+    "pixels": 2048,
+    "resolution": 5
+  },
+  "C10083MD": {
+    "cooling": "Non-cooled",
+    "high": 1000,
+    "low": 320,
+    "pixels": 1024,
+    "resolution": 5
+  },
+  "C10988MA-01": {
+    "cooling": "Non-cooled",
+    "high": 750,
+    "low": 340,
+    "pixels": 256,
+    "resolution": 12
+  },
+  "C11118GA": {
+    "cooling": "Cooled",
+    "high": 2550,
+    "low": 900,
+    "pixels": 256,
+    "resolution": 15
+  },
+  "C11482GA": {
+    "cooling": "Non-cooled",
+    "high": 1700,
+    "low": 900,
+    "pixels": 512,
+    "resolution": 5
+  },
+  "C11697MB": {
+    "cooling": "Non-cooled",
+    "high": 1000,
+    "low": 320,
+    "pixels": 2048,
+    "resolution": 5
+  },
+  "C11708MA": {
+    "cooling": "Non-cooled",
+    "high": 1050,
+    "low": 640,
+    "pixels": 256,
+    "resolution": 15
+  },
+  "C12666MA": {
+    "cooling": "Non-cooled",
+    "high": 780,
+    "low": 340,
+    "pixels": 256,
+    "resolution": 12
+  },
+  "C12880MA": {
+    "cooling": "Non-cooled",
+    "high": 850,
+    "low": 340,
+    "pixels": 288,
+    "resolution": 12
+  },
+  "C13053MA": {
+    "cooling": "Non-cooled",
+    "high": 1100,
+    "low": 500,
+    "pixels": 512,
+    "resolution": 2.5
+  },
+  "C13555MA": {
+    "cooling": "Non-cooled",
+    "high": 830,
+    "low": 340,
+    "pixels": 512,
+    "resolution": 2.3
+  },
+  "C14214MA": {
+    "cooling": "Non-cooled",
+    "high": 1050,
+    "low": 790,
+    "pixels": 2048,
+    "resolution": 0.4
+  },
+  "C14486GA": {
+    "cooling": "Non-cooled",
+    "high": 1700,
+    "low": 950,
+    "pixels": 256,
+    "resolution": 5
+  },
+  "C16449MA-01": {
+    "cooling": "Non-cooled",
+    "high": 1100,
+    "low": 190,
+    "pixels": 2048,
+    "resolution": 1
+  },
+  "C16449MA-02": {
+    "cooling": "Non-cooled",
+    "high": 600,
+    "low": 200,
+    "pixels": 2048,
+    "resolution": 0.45
+  },
+  "C16767MA": {
+    "cooling": "Non-cooled",
+    "high": 440,
+    "low": 190,
+    "pixels": 288,
+    "resolution": 5.5
+  },
+  "C16767MA-01": {
+    "cooling": "Non-cooled",
+    "pixels": 288,
+    "resolution": 3.2
+  },
+  "C9405CC": {
+    "cooling": "Non-cooled",
+    "high": 1100,
+    "low": 500,
+    "pixels": 1024,
+    "resolution": 4
+  },
+  "C9913GC": {
+    "cooling": "Cooled",
+    "high": 1700,
+    "low": 900,
+    "pixels": 512,
+    "resolution": 5
+  },
+  "C9914GB": {
+    "cooling": "Cooled",
+    "high": 2200,
+    "low": 1100,
+    "pixels": 256,
+    "resolution": 6
+  },
+  "FDC2112": {
+    "bits": 12,
+    "channels": 2
+  },
+  "FDC2114": {
+    "bits": 12,
+    "channels": 4
+  },
+  "FDC2212": {
+    "bits": 28,
+    "channels": 2
+  },
+  "FDC2214": {
+    "bits": 28,
+    "channels": 4
+  },
+  "G10899-01K": {
+    "cap": 70,
+    "cooling": "Non-cooled",
+    "diameter": 1,
+    "high": 1700,
+    "housing": "TO-18",
+    "leak": 5000,
+    "low": 500,
+    "mhz": 45,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1
+  },
+  "G10899-02K": {
+    "cap": 300,
+    "cooling": "Non-cooled",
+    "diameter": 2,
+    "high": 1700,
+    "housing": "TO-5",
+    "leak": 25000,
+    "low": 500,
+    "mhz": 10,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1
+  },
+  "G10899-03K": {
+    "cap": 600,
+    "cooling": "Non-cooled",
+    "diameter": 3,
+    "high": 1700,
+    "housing": "TO-5",
+    "leak": 75000,
+    "low": 500,
+    "mhz": 5,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1
+  },
+  "G12180-003A": {
+    "cap": 5,
+    "cooling": "Non-cooled",
+    "diameter": 0.3,
+    "high": 1700,
+    "housing": "TO-18",
+    "leak": 500,
+    "low": 900,
+    "mhz": 600,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-005A": {
+    "cap": 15,
+    "cooling": "Non-cooled",
+    "diameter": 0.5,
+    "high": 1700,
+    "housing": "TO-18",
+    "leak": 750,
+    "low": 900,
+    "mhz": 200,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-010A": {
+    "cap": 55,
+    "cooling": "Non-cooled",
+    "diameter": 1,
+    "high": 1700,
+    "housing": "TO-18",
+    "leak": 4000,
+    "low": 900,
+    "mhz": 60,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-020A": {
+    "cap": 250,
+    "cooling": "Non-cooled",
+    "diameter": 2,
+    "high": 1700,
+    "housing": "TO-5",
+    "leak": 7500,
+    "low": 900,
+    "mhz": 13,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-030A": {
+    "cap": 450,
+    "cooling": "Non-cooled",
+    "diameter": 3,
+    "high": 1700,
+    "housing": "TO-5",
+    "leak": 12500,
+    "low": 900,
+    "mhz": 7,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-050A": {
+    "cap": 1000,
+    "cooling": "Non-cooled",
+    "diameter": 5,
+    "high": 1700,
+    "housing": "TO-8",
+    "leak": 25000,
+    "low": 900,
+    "mhz": 3,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-110A": {
+    "cap": 75,
+    "cooling": "One-stage TE-cooled",
+    "diameter": 1,
+    "high": 1670,
+    "housing": "TO-8",
+    "leak": 100,
+    "low": 900,
+    "mhz": 40,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-120A": {
+    "cap": 250,
+    "cooling": "One-stage TE-cooled",
+    "diameter": 2,
+    "high": 1670,
+    "housing": "TO-8",
+    "leak": 500,
+    "low": 900,
+    "mhz": 13,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-130A": {
+    "cap": 450,
+    "cooling": "One-stage TE-cooled",
+    "diameter": 3,
+    "high": 1670,
+    "housing": "TO-8",
+    "leak": 800,
+    "low": 900,
+    "mhz": 7,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-150A": {
+    "cap": 1000,
+    "cooling": "One-stage TE-cooled",
+    "diameter": 5,
+    "high": 1670,
+    "housing": "TO-8",
+    "leak": 1670,
+    "low": 900,
+    "mhz": 3,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-210A": {
+    "cap": 75,
+    "cooling": "Two-stage TE-cooled",
+    "diameter": 1,
+    "high": 1650,
+    "housing": "TO-8",
+    "leak": 60,
+    "low": 900,
+    "mhz": 40,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-220A": {
+    "cap": 250,
+    "cooling": "Two-stage TE-cooled",
+    "diameter": 2,
+    "high": 1650,
+    "housing": "TO-8",
+    "leak": 200,
+    "low": 900,
+    "mhz": 13,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-230A": {
+    "cap": 450,
+    "cooling": "Two-stage TE-cooled",
+    "diameter": 3,
+    "high": 1650,
+    "housing": "TO-8",
+    "leak": 350,
+    "low": 900,
+    "mhz": 7,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12180-250A": {
+    "cap": 1000,
+    "cooling": "Two-stage TE-cooled",
+    "diameter": 5,
+    "high": 1650,
+    "housing": "TO-8",
+    "leak": 750,
+    "low": 900,
+    "mhz": 3,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "G12181-003K": {
+    "cap": 25,
+    "cooling": "Non-cooled",
+    "diameter": 0.3,
+    "high": 1900,
+    "housing": "TO-18",
+    "leak": 10000,
+    "low": 900,
+    "mhz": 90,
+    "package": "Metal",
+    "peak": 1750,
+    "response": 1.1
+  },
+  "G12181-005K": {
+    "cap": 70,
+    "cooling": "Non-cooled",
+    "diameter": 0.5,
+    "high": 1900,
+    "housing": "TO-18",
+    "leak": 30000,
+    "low": 900,
+    "mhz": 35,
+    "package": "Metal",
+    "peak": 1750,
+    "response": 1.1
+  },
+  "G12181-010K": {
+    "cap": 230,
+    "cooling": "Non-cooled",
+    "diameter": 1,
+    "high": 1900,
+    "housing": "TO-18",
+    "leak": 100000,
+    "low": 900,
+    "mhz": 10,
+    "package": "Metal",
+    "peak": 1750,
+    "response": 1.1
+  },
+  "G12181-020K": {
+    "cap": 1000,
+    "cooling": "Non-cooled",
+    "diameter": 2,
+    "high": 1900,
+    "housing": "TO-5",
+    "leak": 500000,
+    "low": 900,
+    "mhz": 2.5,
+    "package": "Metal",
+    "peak": 1750,
+    "response": 1.1
+  },
+  "G12181-120K": {
+    "cap": 900,
+    "cooling": "One-stage TE-cooled",
+    "diameter": 2,
+    "high": 1870,
+    "housing": "TO-8",
+    "leak": 50000,
+    "low": 900,
+    "mhz": 3.5,
+    "package": "Metal",
+    "peak": 1750,
+    "response": 1.1
+  },
+  "G12182-020K": {
+    "cap": 1000,
+    "cooling": "Non-cooled",
+    "diameter": 2,
+    "high": 2100,
+    "housing": "TO-5",
+    "leak": 5000000,
+    "low": 900,
+    "mhz": 2.5,
+    "package": "Metal",
+    "peak": 1950,
+    "response": 1.2
+  },
+  "G12182-110K": {
+    "cap": 200,
+    "cooling": "One-stage TE-cooled",
+    "diameter": 1,
+    "high": 2070,
+    "housing": "TO-8",
+    "leak": 100000,
+    "low": 900,
+    "mhz": 16,
+    "package": "Metal",
+    "peak": 1950,
+    "response": 1.2
+  },
+  "G12182-120K": {
+    "cap": 900,
+    "cooling": "One-stage TE-cooled",
+    "diameter": 2,
+    "high": 2070,
+    "housing": "TO-8",
+    "leak": 500000,
+    "low": 900,
+    "mhz": 3.5,
+    "package": "Metal",
+    "peak": 1950,
+    "response": 1.2
+  },
+  "G12183-010K": {
+    "cap": 500,
+    "cooling": "Non-cooled",
+    "diameter": 1,
+    "high": 2600,
+    "housing": "TO-18",
+    "leak": 30000000,
+    "low": 900,
+    "mhz": 6,
+    "package": "Metal",
+    "peak": 2300,
+    "response": 1.3
+  },
+  "G12183-020K": {
+    "cap": 1800,
+    "cooling": "Non-cooled",
+    "diameter": 2,
+    "high": 2600,
+    "housing": "TO-5",
+    "leak": 100000000,
+    "low": 900,
+    "mhz": 1.5,
+    "package": "Metal",
+    "peak": 2300,
+    "response": 1.3
+  },
+  "G12183-120K": {
+    "cap": 1500,
+    "cooling": "One-stage TE-cooled",
+    "diameter": 2,
+    "high": 2570,
+    "housing": "TO-8",
+    "leak": 30000000,
+    "low": 900,
+    "mhz": 2,
+    "package": "Metal",
+    "peak": 2300,
+    "response": 1.3
+  },
+  "G14942-22": {
+    "cap": 1,
+    "cooling": "Non-cooled",
+    "housing": "FC board",
+    "leak": 400,
+    "mhz": 2000,
+    "package": "Receptacle",
+    "peak": 1550,
+    "response": 0.95
+  },
+  "G6854-01": {
+    "cap": 1,
+    "cooling": "Non-cooled",
+    "diameter": 0.08,
+    "high": 1700,
+    "housing": "TO-18 (with lens)",
+    "leak": 400,
+    "low": 900,
+    "mhz": 2000,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 0.95
+  },
+  "G8370-10": {
+    "cap": 20000,
+    "cooling": "Non-cooled",
+    "diameter": 10,
+    "high": 1700,
+    "leak": 2000000,
+    "low": 900,
+    "mhz": 0.1,
+    "package": "Ceramic",
+    "peak": 1550,
+    "response": 1
+  },
+  "G8370-81": {
+    "cap": 90,
+    "cooling": "Non-cooled",
+    "diameter": 1,
+    "high": 1700,
+    "housing": "TO-18",
+    "leak": 5000,
+    "low": 900,
+    "mhz": 35,
+    "package": "Metal",
+    "peak": 1550,
+    "response": 1.1
+  },
+  "IMX990": {
+    "horizontal": 1296,
+    "pitch": 5,
+    "vertical": 1032
+  },
+  "IMX991": {
+    "horizontal": 656,
+    "pitch": 5,
+    "vertical": 520
+  },
+  "IMX992": {
+    "horizontal": 2592,
+    "pitch": 3.45,
+    "vertical": 2056
+  },
+  "IMX993": {
+    "horizontal": 2080,
+    "pitch": 3.45,
+    "vertical": 1544
+  },
+  "LDC1312": {
+    "bits": 12,
+    "channels": 2
+  },
+  "LDC1314": {
+    "bits": 12,
+    "channels": 4
+  },
+  "LDC1612": {
+    "bits": 28,
+    "channels": 2
+  },
+  "LDC1614": {
+    "bits": 28,
+    "channels": 4
+  },
+  "Lepton 2.5": {
+    "fov": 50,
+    "horizontal": 80,
+    "vertical": 60
+  },
+  "Lepton 3.1R": {
+    "fov": 95,
+    "horizontal": 160,
+    "vertical": 120
+  },
+  "Lepton 3.5": {
+    "fov": 57,
+    "horizontal": 160,
+    "vertical": 120
+  },
+  "MLX90640": {
+    "horizontal": 32,
+    "vertical": 24
+  },
+  "MLX90641": {
+    "horizontal": 16,
+    "vertical": 12
+  },
+  "P16112-033MF": {
+    "filter": 3300,
+    "package": "TO-46"
+  },
+  "P16112-039MF": {
+    "filter": 3900,
+    "package": "TO-46"
+  },
+  "P16112-043MF": {
+    "filter": 4260,
+    "package": "TO-46"
+  },
+  "P16112-044MF": {
+    "filter": 4470,
+    "package": "TO-46"
+  },
+  "P16112-045MF": {
+    "filter": 4450,
+    "package": "TO-46"
+  },
+  "P16112-047MF": {
+    "filter": 4710,
+    "package": "TO-46"
+  },
+  "P16612-033CF": {
+    "filter": 3300,
+    "package": "Surface mount ceramic"
+  },
+  "P16612-039CF": {
+    "filter": 3900,
+    "package": "Surface mount ceramic"
+  },
+  "P16612-043CF": {
+    "filter": 4260,
+    "package": "Surface mount ceramic"
+  },
+  "P16612-044CF": {
+    "filter": 4470,
+    "package": "Surface mount ceramic"
+  },
+  "P16612-045CF": {
+    "filter": 4450,
+    "package": "Surface mount ceramic"
+  },
+  "P16612-047CF": {
+    "filter": 4710,
+    "package": "Surface mount ceramic"
+  },
+  "P5968-060": {
+    "cooling": "Liquid nitrogen",
+    "diameter": 0.6,
+    "package": "Metal dewar",
+    "peak": 5300,
+    "rise": 30
+  },
+  "P5968-100": {
+    "cooling": "Liquid nitrogen",
+    "diameter": 1,
+    "package": "Metal dewar",
+    "peak": 5300,
+    "rise": 70
+  },
+  "P5968-200": {
+    "cooling": "Liquid nitrogen",
+    "diameter": 2,
+    "package": "Metal dewar",
+    "peak": 5300,
+    "rise": 150
+  },
+  "P5968-300": {
+    "cooling": "Liquid nitrogen",
+    "diameter": 3,
+    "package": "Metal dewar",
+    "peak": 5300,
+    "rise": 600
+  },
+  "R10699": {
+    "anode": 2,
+    "cathode": "Multialkali",
+    "high": 900,
+    "low": 185,
+    "peak": 450,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R1081": {
+    "anode": 0.03,
+    "cathode": "Cs-I",
+    "high": 200,
+    "low": 115,
+    "peak": 140,
+    "rise": 1.8,
+    "stages": 10,
+    "transit": 18,
+    "tube": 13,
+    "view": "Head-on type",
+    "window": "MgF_{2}"
+  },
+  "R10824": {
+    "anode": 0.1,
+    "cathode": "Cs-Te",
+    "high": 320,
+    "low": 115,
+    "peak": 200,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "MgF_{2}"
+  },
+  "R10825": {
+    "anode": 0.05,
+    "cathode": "Cs-I",
+    "high": 195,
+    "low": 115,
+    "peak": 130,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "MgF_{2}"
+  },
+  "R11102": {
+    "anode": 2,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 3.2,
+    "stages": 10,
+    "transit": 34,
+    "tube": 38,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R11194": {
+    "anode": 10,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 1.2,
+    "stages": 8,
+    "transit": 15,
+    "tube": 38,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R11265U-100": {
+    "anode": 2,
+    "cathode": "Super bialkali (SBA)",
+    "high": 650,
+    "low": 300,
+    "peak": 400,
+    "rise": 1.3,
+    "stages": 12,
+    "transit": 5.8,
+    "window": "Borosilicate glass"
+  },
+  "R11568": {
+    "anode": 1,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 185,
+    "peak": 400,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R12257": {
+    "electrode": "Molybdenum (Mo)",
+    "high": 300,
+    "low": 185,
+    "quench": 1,
+    "view": "Head-on type and Side-on type",
+    "window": "UV transmitting glass"
+  },
+  "R12421-300": {
+    "anode": 1,
+    "cathode": "Extended green bialkali",
+    "high": 700,
+    "low": 300,
+    "peak": 420,
+    "rise": 1.2,
+    "stages": 10,
+    "transit": 14,
+    "tube": 13,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R12772": {
+    "anode": 2,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 18.5,
+    "stages": 10,
+    "transit": 85,
+    "tube": 76,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R12829": {
+    "anode": 2,
+    "cathode": "Multialkali",
+    "high": 900,
+    "low": 185,
+    "peak": 450,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R12857": {
+    "anode": 3,
+    "cathode": "Multialkali",
+    "high": 900,
+    "low": 185,
+    "peak": 450,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R12860": {
+    "anode": 500,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 6,
+    "stages": 10,
+    "transit": 95,
+    "tube": 508,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R13089": {
+    "anode": 10,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 2,
+    "stages": 8,
+    "transit": 20,
+    "tube": 51,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R13192": {
+    "electrode": "Nickel (Ni)",
+    "high": 260,
+    "low": 185,
+    "quench": 2,
+    "view": "Head-on type",
+    "window": "UV transmitting glass"
+  },
+  "R13456": {
+    "anode": 5,
+    "cathode": "Multialkali",
+    "high": 980,
+    "low": 185,
+    "peak": 400,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R13478": {
+    "anode": 3,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 0.9,
+    "stages": 8,
+    "transit": 9.1,
+    "tube": 25,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R14374": {
+    "anode": 50,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 2.9,
+    "stages": 10,
+    "transit": 35,
+    "tube": 80,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R14388": {
+    "electrode": "Nickel (Ni)",
+    "high": 260,
+    "low": 185,
+    "quench": 2,
+    "view": "Head-on type",
+    "window": "UV transmitting glass"
+  },
+  "R14550": {
+    "anode": 10,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 3,
+    "stages": 10,
+    "transit": 31,
+    "tube": 51,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R14688-100": {
+    "anode": 500,
+    "cathode": "Super bialkali (SBA)",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 2.2,
+    "stages": 10,
+    "transit": 37,
+    "tube": 202,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R1527": {
+    "anode": 0.1,
+    "cathode": "Low noise bialkali",
+    "high": 680,
+    "low": 185,
+    "peak": 400,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R1527P": {
+    "anode": 0.1,
+    "cathode": "Low noise bialkali",
+    "high": 680,
+    "low": 185,
+    "peak": 400,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R1635": {
+    "anode": 1,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 0.8,
+    "stages": 8,
+    "transit": 9,
+    "tube": 10,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R1924A": {
+    "anode": 3,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 1.5,
+    "stages": 10,
+    "transit": 17,
+    "tube": 25,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R2658": {
+    "anode": 1,
+    "cathode": "InGaAs",
+    "high": 1010,
+    "low": 185,
+    "peak": 400,
+    "rise": 2,
+    "stages": 9,
+    "transit": 20,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R2868": {
+    "electrode": "Nickel (Ni)",
+    "high": 260,
+    "low": 185,
+    "quench": 2,
+    "view": "Side-on type",
+    "window": "UV transmitting glass"
+  },
+  "R374": {
+    "anode": 3,
+    "cathode": "Multialkali",
+    "high": 850,
+    "low": 185,
+    "peak": 420,
+    "rise": 15,
+    "stages": 11,
+    "transit": 60,
+    "tube": 28,
+    "view": "Head-on type",
+    "window": "UV glass"
+  },
+  "R375": {
+    "anode": 5,
+    "cathode": "Multialkali",
+    "high": 850,
+    "low": 160,
+    "peak": 420,
+    "rise": 9,
+    "stages": 10,
+    "transit": 70,
+    "tube": 51,
+    "view": "Head-on type",
+    "window": "Quartz"
+  },
+  "R3788": {
+    "anode": 5,
+    "cathode": "Bialkali",
+    "high": 750,
+    "low": 185,
+    "peak": 420,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R3896": {
+    "anode": 10,
+    "cathode": "Multialkali",
+    "high": 900,
+    "low": 185,
+    "peak": 450,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R4220": {
+    "anode": 0.2,
+    "cathode": "Low noise bialkali",
+    "high": 710,
+    "low": 185,
+    "peak": 410,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R464": {
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 13,
+    "stages": 12,
+    "transit": 70,
+    "tube": 51,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R550": {
+    "anode": 10,
+    "cathode": "Multialkali",
+    "high": 850,
+    "low": 300,
+    "peak": 420,
+    "rise": 9,
+    "stages": 10,
+    "transit": 70,
+    "tube": 51,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R5611A": {
+    "anode": 3,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 1.3,
+    "stages": 10,
+    "transit": 12,
+    "tube": 19,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R580": {
+    "anode": 3,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 2.7,
+    "stages": 10,
+    "transit": 37,
+    "tube": 38,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R594": {
+    "anode": 5,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 7,
+    "stages": 10,
+    "transit": 65,
+    "tube": 76,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R6095": {
+    "anode": 2,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 4,
+    "stages": 11,
+    "transit": 30,
+    "tube": 28,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R6231": {
+    "anode": 2,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 8.5,
+    "stages": 8,
+    "transit": 48,
+    "tube": 51,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R6231-01": {
+    "anode": 2,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 8.5,
+    "stages": 8,
+    "transit": 48,
+    "tube": 51,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R6233": {
+    "anode": 2,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 9.5,
+    "stages": 8,
+    "transit": 52,
+    "tube": 76,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R6233-01": {
+    "anode": 2,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 9.5,
+    "stages": 8,
+    "transit": 52,
+    "tube": 76,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R6350": {
+    "anode": 0.5,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 185,
+    "peak": 340,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R6350P": {
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 185,
+    "peak": 340,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R6351": {
+    "anode": 0.5,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 160,
+    "peak": 340,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "Quartz"
+  },
+  "R6352": {
+    "anode": 1,
+    "cathode": "Bialkali",
+    "high": 750,
+    "low": 185,
+    "peak": 420,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R6353": {
+    "anode": 0.1,
+    "cathode": "Low noise bialkali",
+    "high": 680,
+    "low": 185,
+    "peak": 400,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R6353P": {
+    "cathode": "Low noise bialkali",
+    "high": 680,
+    "low": 185,
+    "peak": 400,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R6354": {
+    "anode": 0.5,
+    "cathode": "Cs-Te",
+    "high": 320,
+    "low": 160,
+    "peak": 230,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "Quartz"
+  },
+  "R6355": {
+    "anode": 1,
+    "cathode": "Multialkali",
+    "high": 850,
+    "low": 185,
+    "peak": 530,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R6356-06": {
+    "anode": 1,
+    "cathode": "Multialkali",
+    "high": 900,
+    "low": 185,
+    "peak": 400,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R6357": {
+    "anode": 2,
+    "cathode": "Multialkali",
+    "high": 900,
+    "low": 185,
+    "peak": 450,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R6358": {
+    "anode": 0.1,
+    "cathode": "Multialkali",
+    "high": 830,
+    "low": 185,
+    "peak": 530,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R6358-10": {
+    "cathode": "Multialkali",
+    "high": 830,
+    "low": 185,
+    "peak": 530,
+    "rise": 1.4,
+    "stages": 9,
+    "transit": 15,
+    "tube": 13,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R6427": {
+    "anode": 10,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 1.7,
+    "stages": 10,
+    "transit": 16,
+    "tube": 28,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R647": {
+    "anode": 1,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 2.1,
+    "stages": 10,
+    "transit": 22,
+    "tube": 13,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R647P": {
+    "anode": 1,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 2.1,
+    "stages": 10,
+    "transit": 22,
+    "tube": 13,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R649": {
+    "cathode": "Multialkali",
+    "high": 850,
+    "low": 300,
+    "peak": 420,
+    "rise": 13,
+    "stages": 12,
+    "transit": 70,
+    "tube": 51,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R6834": {
+    "anode": 0.3,
+    "cathode": "Cs-Te",
+    "high": 320,
+    "low": 160,
+    "peak": 240,
+    "rise": 4,
+    "stages": 11,
+    "transit": 30,
+    "tube": 28,
+    "view": "Head-on type",
+    "window": "Quartz"
+  },
+  "R6835": {
+    "anode": 0.03,
+    "cathode": "Cs-I",
+    "high": 200,
+    "low": 115,
+    "peak": 140,
+    "rise": 2.8,
+    "stages": 11,
+    "transit": 22,
+    "tube": 28,
+    "view": "Head-on type",
+    "window": "MgF_{2}"
+  },
+  "R6836": {
+    "anode": 0.3,
+    "cathode": "Cs-Te",
+    "high": 320,
+    "low": 115,
+    "peak": 240,
+    "rise": 4,
+    "stages": 11,
+    "transit": 30,
+    "tube": 28,
+    "view": "Head-on type",
+    "window": "MgF_{2}"
+  },
+  "R7154": {
+    "anode": 1,
+    "cathode": "Cs-Te",
+    "high": 320,
+    "low": 160,
+    "peak": 230,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "Silica glass"
+  },
+  "R7446": {
+    "anode": 0.1,
+    "cathode": "Low noise bialkali",
+    "high": 680,
+    "low": 160,
+    "peak": 400,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "Quartz"
+  },
+  "R7447": {
+    "anode": 0.2,
+    "cathode": "Low noise bialkali",
+    "high": 710,
+    "low": 160,
+    "peak": 410,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "Quartz"
+  },
+  "R750": {
+    "anode": 1,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 185,
+    "peak": 420,
+    "rise": 2.5,
+    "stages": 10,
+    "transit": 27,
+    "tube": 19,
+    "view": "Head-on type",
+    "window": "UV glass"
+  },
+  "R7518": {
+    "anode": 0.2,
+    "cathode": "Low noise bialkali",
+    "high": 730,
+    "low": 185,
+    "peak": 410,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV"
+  },
+  "R7518P": {
+    "anode": 0.2,
+    "cathode": "Low noise bialkali",
+    "high": 730,
+    "low": 185,
+    "peak": 410,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV"
+  },
+  "R759": {
+    "anode": 0.3,
+    "cathode": "Cs-Te",
+    "high": 320,
+    "low": 160,
+    "peak": 240,
+    "rise": 2.5,
+    "stages": 10,
+    "transit": 24,
+    "tube": 13,
+    "view": "Head-on type",
+    "window": "Quartz"
+  },
+  "R760": {
+    "anode": 1,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 160,
+    "peak": 420,
+    "rise": 2.1,
+    "stages": 10,
+    "transit": 22,
+    "tube": 13,
+    "view": "Head-on type",
+    "window": "Quartz"
+  },
+  "R821": {
+    "anode": 0.3,
+    "cathode": "Cs-Te",
+    "high": 320,
+    "low": 160,
+    "peak": 240,
+    "rise": 2.5,
+    "stages": 10,
+    "transit": 27,
+    "tube": 19,
+    "view": "Head-on type",
+    "window": "Quartz"
+  },
+  "R8486": {
+    "anode": 1,
+    "cathode": "Cs-Te",
+    "high": 320,
+    "low": 115,
+    "peak": 200,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "MgF_{2}"
+  },
+  "R8487": {
+    "anode": 0.1,
+    "cathode": "Cs-I",
+    "high": 195,
+    "low": 115,
+    "peak": 130,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "MgF_{2}"
+  },
+  "R877": {
+    "anode": 10,
+    "cathode": "Bialkali",
+    "high": 650,
+    "low": 300,
+    "peak": 420,
+    "rise": 20,
+    "stages": 10,
+    "transit": 115,
+    "tube": 127,
+    "view": "Head-on type",
+    "window": "Borosilicate glass"
+  },
+  "R9110": {
+    "anode": 5,
+    "cathode": "Multialkali",
+    "high": 900,
+    "low": 185,
+    "peak": 450,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV"
+  },
+  "R9110P": {
+    "cathode": "Multialkali",
+    "high": 900,
+    "low": 185,
+    "peak": 450,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV"
+  },
+  "R9220": {
+    "anode": 10,
+    "cathode": "Multialkali",
+    "high": 900,
+    "low": 185,
+    "peak": 450,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV"
+  },
+  "R928": {
+    "anode": 3,
+    "cathode": "Multialkali",
+    "high": 900,
+    "low": 185,
+    "peak": 400,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "UV glass"
+  },
+  "R9454": {
+    "electrode": "Nickel (Ni)",
+    "high": 260,
+    "low": 185,
+    "quench": 2,
+    "view": "Side-on type",
+    "window": "UV transmitting glass"
+  },
+  "R9533": {
+    "electrode": "Nickel (Ni)",
+    "high": 260,
+    "low": 185,
+    "quench": 1,
+    "view": "Head-on type",
+    "window": "UV transmitting glass"
+  },
+  "R955": {
+    "anode": 3,
+    "cathode": "Multialkali",
+    "high": 900,
+    "low": 160,
+    "peak": 400,
+    "rise": 2.2,
+    "stages": 9,
+    "transit": 22,
+    "tube": 28,
+    "view": "Side-on type",
+    "window": "Quartz"
+  },
+  "R9880U-110": {
+    "anode": 1,
+    "cathode": "Super bialkali (SBA)",
+    "high": 700,
+    "low": 230,
+    "peak": 400,
+    "rise": 0.57,
+    "stages": 10,
+    "transit": 2.7,
+    "tube": 16,
+    "window": "Borosilicate glass"
+  },
+  "S10783": {
+    "cap": 4.5,
+    "cooling": "Non-cooled",
+    "diameter": 0.8,
+    "high": 1040,
+    "leak": 1000,
+    "low": 330,
+    "mhz": 250,
+    "package": "Plastic",
+    "peak": 760,
+    "response": 0.52
+  },
+  "S10784": {
+    "cap": 4.5,
+    "cooling": "Non-cooled",
+    "diameter": 3,
+    "high": 1040,
+    "housing": "With lens",
+    "leak": 1000,
+    "low": 340,
+    "mhz": 250,
+    "package": "Plastic",
+    "peak": 760,
+    "response": 0.51
+  },
+  "S12023-02": {
+    "breakdown": 150,
+    "cap": 1,
+    "diameter": 0.2,
+    "high": 1000,
+    "housing": "TO-18",
+    "leak": 500,
+    "low": 400,
+    "mhz": 1000,
+    "package": "Metal",
+    "peak": 800,
+    "response": 0.5
+  },
+  "S12023-05": {
+    "breakdown": 150,
+    "cap": 2,
+    "diameter": 0.5,
+    "high": 1000,
+    "housing": "TO-18",
+    "leak": 1000,
+    "low": 400,
+    "mhz": 900,
+    "package": "Metal",
+    "peak": 800,
+    "response": 0.5
+  },
+  "S12023-10": {
+    "breakdown": 150,
+    "cap": 6,
+    "diameter": 1,
+    "high": 1000,
+    "housing": "TO-18",
+    "leak": 2000,
+    "low": 400,
+    "mhz": 600,
+    "package": "Metal",
+    "peak": 800,
+    "response": 0.5
+  },
+  "S12051": {
+    "breakdown": 150,
+    "cap": 2,
+    "diameter": 0.5,
+    "high": 1000,
+    "housing": "TO-18",
+    "leak": 1000,
+    "low": 400,
+    "mhz": 900,
+    "package": "Metal",
+    "peak": 800,
+    "response": 0.5
+  },
+  "S12086": {
+    "breakdown": 150,
+    "cap": 2,
+    "diameter": 0.5,
+    "high": 1000,
+    "housing": "TO-18",
+    "leak": 1000,
+    "low": 400,
+    "mhz": 900,
+    "package": "Metal",
+    "peak": 800,
+    "response": 0.5
+  },
+  "S1226-18BK": {
+    "cap": 35,
+    "cooling": "Non-cooled",
+    "height": 1.1,
+    "high": 1000,
+    "housing": "TO-18",
+    "leak": 2,
+    "low": 320,
+    "package": "Metal",
+    "peak": 720,
+    "response": 0.36,
+    "rise": 150,
+    "width": 1.1
+  },
+  "S1226-18BQ": {
+    "cap": 35,
+    "cooling": "Non-cooled",
+    "height": 1.1,
+    "high": 1000,
+    "housing": "TO-18",
+    "leak": 2,
+    "low": 190,
+    "package": "Metal",
+    "peak": 720,
+    "response": 0.36,
+    "rise": 150,
+    "width": 1.1
+  },
+  "S1226-44BK": {
+    "cap": 500,
+    "cooling": "Non-cooled",
+    "height": 3.6,
+    "high": 1000,
+    "housing": "TO-5",
+    "leak": 10,
+    "low": 320,
+    "package": "Metal",
+    "peak": 720,
+    "response": 0.36,
+    "rise": 1000,
+    "width": 3.6
+  },
+  "S1226-44BQ": {
+    "cap": 500,
+    "cooling": "Non-cooled",
+    "height": 3.6,
+    "high": 1000,
+    "housing": "TO-5",
+    "leak": 10,
+    "low": 190,
+    "package": "Metal",
+    "peak": 720,
+    "response": 0.36,
+    "rise": 1000,
+    "width": 3.6
+  },
+  "S1226-5BK": {
+    "cap": 160,
+    "cooling": "Non-cooled",
+    "height": 2.4,
+    "high": 1000,
+    "housing": "TO-5",
+    "leak": 5,
+    "low": 320,
+    "package": "Metal",
+    "peak": 720,
+    "response": 0.36,
+    "rise": 500,
+    "width": 2.4
+  },
+  "S1226-5BQ": {
+    "cap": 160,
+    "cooling": "Non-cooled",
+    "height": 2.4,
+    "high": 1000,
+    "housing": "TO-5",
+    "leak": 5,
+    "low": 190,
+    "package": "Metal",
+    "peak": 720,
+    "response": 0.36,
+    "rise": 500,
+    "width": 2.4
+  },
+  "S1226-8BK": {
+    "cap": 1200,
+    "cooling": "Non-cooled",
+    "height": 5.8,
+    "high": 1000,
+    "housing": "TO-8",
+    "leak": 20,
+    "low": 320,
+    "package": "Metal",
+    "peak": 720,
+    "response": 0.36,
+    "rise": 2000,
+    "width": 5.8
+  },
+  "S1226-8BQ": {
+    "cap": 1200,
+    "cooling": "Non-cooled",
+    "height": 5.8,
+    "high": 1000,
+    "housing": "TO-8",
+    "leak": 20,
+    "low": 190,
+    "package": "Metal",
+    "peak": 720,
+    "response": 0.36,
+    "rise": 2000,
+    "width": 5.8
+  },
+  "S1227-1010BQ": {
+    "cap": 3000,
+    "cooling": "Non-cooled",
+    "height": 10,
+    "high": 1000,
+    "leak": 50,
+    "low": 190,
+    "package": "Ceramic",
+    "peak": 720,
+    "response": 0.36,
+    "rise": 7000,
+    "width": 10
+  },
+  "S1227-1010BR": {
+    "cap": 3000,
+    "cooling": "Non-cooled",
+    "height": 10,
+    "high": 1000,
+    "leak": 50,
+    "low": 340,
+    "package": "Ceramic",
+    "peak": 720,
+    "response": 0.43,
+    "rise": 7000,
+    "width": 10
+  },
+  "S1227-16BQ": {
+    "cap": 170,
+    "cooling": "Non-cooled",
+    "height": 1.1,
+    "high": 1000,
+    "leak": 5,
+    "low": 190,
+    "package": "Ceramic",
+    "peak": 720,
+    "response": 0.36,
+    "rise": 500,
+    "width": 5.9
+  },
+  "S1227-66BQ": {
+    "cap": 950,
+    "cooling": "Non-cooled",
+    "height": 5.8,
+    "high": 1000,
+    "leak": 20,
+    "low": 190,
+    "package": "Ceramic",
+    "peak": 720,
+    "response": 0.36,
+    "rise": 2000,
+    "width": 5.8
+  },
+  "S1227-66BR": {
+    "cap": 950,
+    "cooling": "Non-cooled",
+    "height": 5.8,
+    "high": 1000,
+    "leak": 20,
+    "low": 340,
+    "package": "Ceramic",
+    "peak": 720,
+    "response": 0.43,
+    "rise": 2000,
+    "width": 5.8
+  },
+  "S13337-01": {
+    "cap": 3,
+    "cooling": "Non-cooled",
+    "diameter": 0.8,
+    "high": 1000,
+    "housing": "Surface mount type",
+    "leak": 500,
+    "low": 320,
+    "mhz": 500,
+    "package": "Ceramic",
+    "peak": 800,
+    "response": 0.57
+  },
+  "S1336-18BK": {
+    "cap": 20,
+    "cooling": "Non-cooled",
+    "height": 1.1,
+    "high": 1100,
+    "housing": "TO-18",
+    "leak": 20,
+    "low": 320,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 100,
+    "width": 1.1
+  },
+  "S1336-18BQ": {
+    "cap": 20,
+    "cooling": "Non-cooled",
+    "height": 1.1,
+    "high": 1100,
+    "housing": "TO-18",
+    "leak": 20,
+    "low": 190,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 100,
+    "width": 1.1
+  },
+  "S1336-44BK": {
+    "cap": 150,
+    "cooling": "Non-cooled",
+    "height": 3.6,
+    "high": 1100,
+    "housing": "TO-5",
+    "leak": 50,
+    "low": 320,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 500,
+    "width": 3.6
+  },
+  "S1336-5BK": {
+    "cap": 65,
+    "cooling": "Non-cooled",
+    "height": 2.4,
+    "high": 1100,
+    "housing": "TO-5",
+    "leak": 30,
+    "low": 320,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 200,
+    "width": 2.4
+  },
+  "S1336-5BQ": {
+    "cap": 65,
+    "cooling": "Non-cooled",
+    "height": 2.4,
+    "high": 1100,
+    "housing": "TO-5",
+    "leak": 30,
+    "low": 190,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 200,
+    "width": 2.4
+  },
+  "S1336-8BK": {
+    "cap": 380,
+    "cooling": "Non-cooled",
+    "height": 5.8,
+    "high": 1100,
+    "housing": "TO-8",
+    "leak": 100,
+    "low": 320,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 1000,
+    "width": 5.8
+  },
+  "S1336-8BQ": {
+    "cap": 380,
+    "cooling": "Non-cooled",
+    "height": 5.8,
+    "high": 1100,
+    "housing": "TO-8",
+    "leak": 100,
+    "low": 190,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 1000,
+    "width": 5.8
+  },
+  "S13360-1325CS-01": {
+    "cells": 2668,
+    "height": 1.3,
+    "package": "Ceramic",
+    "pitch": 25,
+    "width": 1.3
+  },
+  "S13360-1325PE": {
+    "cells": 2668,
+    "height": 1.3,
+    "package": "Glass epoxy",
+    "pitch": 25,
+    "width": 1.3
+  },
+  "S13360-1350CS-01": {
+    "cells": 667,
+    "height": 1.3,
+    "package": "Ceramic",
+    "pitch": 50,
+    "width": 1.3
+  },
+  "S13360-1350PE": {
+    "cells": 667,
+    "height": 1.3,
+    "package": "Glass epoxy",
+    "pitch": 50,
+    "width": 1.3
+  },
+  "S13360-1375CS-01": {
+    "cells": 285,
+    "height": 1.3,
+    "package": "Ceramic",
+    "pitch": 75,
+    "width": 1.3
+  },
+  "S13360-1375PE": {
+    "cells": 285,
+    "height": 1.3,
+    "package": "Glass epoxy",
+    "pitch": 75,
+    "width": 1.3
+  },
+  "S13360-2050VE": {
+    "cells": 1584,
+    "height": 2,
+    "package": "Glass epoxy",
+    "pitch": 50,
+    "width": 2
+  },
+  "S13360-3025CS": {
+    "cells": 14400,
+    "height": 3,
+    "package": "Ceramic",
+    "pitch": 25,
+    "width": 3
+  },
+  "S13360-3025PE": {
+    "cells": 14400,
+    "height": 3,
+    "package": "Glass epoxy",
+    "pitch": 25,
+    "width": 3
+  },
+  "S13360-3050CS": {
+    "cells": 3600,
+    "height": 3,
+    "package": "Ceramic",
+    "pitch": 50,
+    "width": 3
+  },
+  "S13360-3050PE": {
+    "cells": 3600,
+    "height": 3,
+    "package": "Glass epoxy",
+    "pitch": 50,
+    "width": 3
+  },
+  "S13360-3050VE": {
+    "cells": 3584,
+    "height": 3,
+    "package": "Glass epoxy",
+    "pitch": 50,
+    "width": 3
+  },
+  "S13360-3075CS": {
+    "cells": 1600,
+    "height": 3,
+    "package": "Ceramic",
+    "pitch": 75,
+    "width": 3
+  },
+  "S13360-3075PE": {
+    "cells": 1600,
+    "height": 3,
+    "package": "Glass epoxy",
+    "pitch": 75,
+    "width": 3
+  },
+  "S13360-6025CS": {
+    "cells": 57600,
+    "height": 6,
+    "package": "Ceramic",
+    "pitch": 25,
+    "width": 6
+  },
+  "S13360-6025PE": {
+    "cells": 57600,
+    "height": 6,
+    "package": "Glass epoxy",
+    "pitch": 25,
+    "width": 6
+  },
+  "S13360-6050CS": {
+    "cells": 14400,
+    "height": 6,
+    "package": "Ceramic",
+    "pitch": 50,
+    "width": 6
+  },
+  "S13360-6050PE": {
+    "cells": 14400,
+    "height": 6,
+    "package": "Glass epoxy",
+    "pitch": 50,
+    "width": 6
+  },
+  "S13360-6050VE": {
+    "cells": 14336,
+    "height": 6,
+    "package": "Glass epoxy",
+    "pitch": 50,
+    "width": 6
+  },
+  "S13360-6075CS": {
+    "cells": 6400,
+    "height": 6,
+    "package": "Ceramic",
+    "pitch": 75,
+    "width": 6
+  },
+  "S13360-6075PE": {
+    "cells": 6400,
+    "height": 6,
+    "package": "Glass epoxy",
+    "pitch": 75,
+    "width": 6
+  },
+  "S1337-1010BQ": {
+    "cap": 1100,
+    "cooling": "Non-cooled",
+    "height": 10,
+    "high": 1100,
+    "leak": 200,
+    "low": 190,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 3000,
+    "width": 10
+  },
+  "S1337-1010BR": {
+    "cap": 1100,
+    "cooling": "Non-cooled",
+    "height": 10,
+    "high": 1100,
+    "leak": 200,
+    "low": 340,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.62,
+    "rise": 3000,
+    "width": 10
+  },
+  "S1337-16BQ": {
+    "cap": 65,
+    "cooling": "Non-cooled",
+    "height": 1.1,
+    "high": 1100,
+    "leak": 50,
+    "low": 190,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 200,
+    "width": 5.9
+  },
+  "S1337-16BR": {
+    "cap": 65,
+    "cooling": "Non-cooled",
+    "height": 1.1,
+    "high": 1100,
+    "leak": 50,
+    "low": 340,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.62,
+    "rise": 200,
+    "width": 5.9
+  },
+  "S1337-21": {
+    "cap": 4000,
+    "cooling": "Non-cooled",
+    "height": 18,
+    "high": 1100,
+    "housing": "Unsealed",
+    "leak": 500,
+    "low": 190,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.52,
+    "rise": 8000,
+    "width": 18
+  },
+  "S1337-33BQ": {
+    "cap": 65,
+    "cooling": "Non-cooled",
+    "height": 2.4,
+    "high": 1100,
+    "leak": 30,
+    "low": 190,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 200,
+    "width": 2.4
+  },
+  "S1337-33BR": {
+    "cap": 65,
+    "cooling": "Non-cooled",
+    "height": 2.4,
+    "high": 1100,
+    "leak": 30,
+    "low": 340,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.62,
+    "rise": 200,
+    "width": 2.4
+  },
+  "S1337-66BQ": {
+    "cap": 380,
+    "cooling": "Non-cooled",
+    "height": 5.8,
+    "high": 1100,
+    "leak": 100,
+    "low": 190,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 1000,
+    "width": 5.8
+  },
+  "S1337-66BR": {
+    "cap": 380,
+    "cooling": "Non-cooled",
+    "height": 5.8,
+    "high": 1100,
+    "leak": 100,
+    "low": 340,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.62,
+    "rise": 1000,
+    "width": 5.8
+  },
+  "S14160-3010PS": {
+    "cells": 89984,
+    "channels": 1,
+    "height": 3,
+    "high": 900,
+    "low": 290,
+    "package": "Glass epoxy",
+    "peak": 460,
+    "pitch": 10,
+    "width": 3
+  },
+  "S14160-3050HS": {
+    "cells": 3531,
+    "channels": 1,
+    "height": 3,
+    "high": 900,
+    "low": 270,
+    "package": "Glass epoxy",
+    "peak": 450,
+    "pitch": 50,
+    "width": 3
+  },
+  "S14160-4050HS": {
+    "cells": 6331,
+    "channels": 1,
+    "height": 4,
+    "high": 900,
+    "low": 270,
+    "package": "Glass epoxy",
+    "peak": 450,
+    "pitch": 50,
+    "width": 4
+  },
+  "S14160-6010PS": {
+    "cells": 359011,
+    "channels": 1,
+    "height": 6,
+    "high": 900,
+    "low": 290,
+    "package": "Glass epoxy",
+    "peak": 460,
+    "pitch": 10,
+    "width": 6
+  },
+  "S14160-6015PS": {
+    "cells": 159565,
+    "channels": 1,
+    "height": 6,
+    "high": 900,
+    "low": 290,
+    "package": "Glass epoxy",
+    "peak": 460,
+    "pitch": 15,
+    "width": 6
+  },
+  "S14160-6050HS": {
+    "cells": 14331,
+    "channels": 1,
+    "height": 6,
+    "high": 900,
+    "low": 270,
+    "package": "Glass epoxy",
+    "peak": 450,
+    "pitch": 50,
+    "width": 6
+  },
+  "S14241": {
+    "cap": 55,
+    "height": 12,
+    "high": 1000,
+    "housing": "Surface mount type",
+    "leak": 20000,
+    "low": 380,
+    "package": "Plastic",
+    "peak": 940,
+    "response": 0.57,
+    "rise": 3000,
+    "width": 1
+  },
+  "S14420-1525MG": {
+    "cells": 2876,
+    "channels": 1,
+    "high": 1000,
+    "low": 350,
+    "package": "Metal (TO-5)",
+    "peak": 600,
+    "pitch": 25
+  },
+  "S14420-1550MG": {
+    "cells": 724,
+    "channels": 1,
+    "high": 1000,
+    "low": 350,
+    "package": "Metal (TO-5)",
+    "peak": 600,
+    "pitch": 50
+  },
+  "S14420-3025MG": {
+    "cells": 11344,
+    "channels": 1,
+    "high": 1000,
+    "low": 350,
+    "package": "Metal (TO-5)",
+    "peak": 600,
+    "pitch": 25
+  },
+  "S14420-3050MG": {
+    "cells": 2836,
+    "channels": 1,
+    "high": 1000,
+    "low": 350,
+    "package": "Metal (TO-5)",
+    "peak": 600,
+    "pitch": 50
+  },
+  "S15413-02": {
+    "cap": 0.6,
+    "diameter": 0.2,
+    "high": 1000,
+    "housing": "Surface mount type",
+    "leak": 100,
+    "low": 400,
+    "mhz": 1500,
+    "package": "Glass epoxy",
+    "peak": 760,
+    "response": 0.42
+  },
+  "S15414-05": {
+    "cap": 1.4,
+    "diameter": 0.5,
+    "high": 1000,
+    "housing": "Surface mount type",
+    "leak": 300,
+    "low": 400,
+    "mhz": 1000,
+    "package": "Glass epoxy",
+    "peak": 800,
+    "response": 0.52
+  },
+  "S15534": {
+    "cap": 70,
+    "height": 4,
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 10000,
+    "low": 380,
+    "package": "Glass epoxy",
+    "peak": 980,
+    "response": 0.6,
+    "rise": 1000,
+    "width": 4
+  },
+  "S15535": {
+    "cap": 350,
+    "height": 9,
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 50000,
+    "low": 380,
+    "package": "Glass epoxy",
+    "peak": 980,
+    "response": 0.6,
+    "rise": 2000,
+    "width": 9
+  },
+  "S16014-220": {
+    "cap": 25,
+    "cooling": "Non-cooled",
+    "height": 1.1,
+    "high": 224,
+    "housing": "TO-18",
+    "leak": 10,
+    "low": 216,
+    "package": "Metal",
+    "peak": 220,
+    "response": 0.006,
+    "rise": 100,
+    "width": 1.1
+  },
+  "S2044": {
+    "cap": 45,
+    "height": 4.7,
+    "high": 1060,
+    "leak": 5000,
+    "low": 340,
+    "package": "Metal",
+    "peak": 920,
+    "response": 0.6,
+    "rise": 300,
+    "width": 4.7
+  },
+  "S2281": {
+    "cap": 1300,
+    "cooling": "Non-cooled",
+    "diameter": 11.3,
+    "high": 1100,
+    "leak": 500,
+    "low": 190,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 3000
+  },
+  "S2281-01": {
+    "cap": 3200,
+    "cooling": "Non-cooled",
+    "diameter": 11.3,
+    "high": 1000,
+    "leak": 300,
+    "low": 190,
+    "package": "Metal",
+    "peak": 720,
+    "response": 0.36,
+    "rise": 7000
+  },
+  "S2281-04": {
+    "cap": 1300,
+    "cooling": "Non-cooled",
+    "diameter": 7.98,
+    "high": 1100,
+    "leak": 500,
+    "low": 190,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.5,
+    "rise": 3000
+  },
+  "S2384": {
+    "breakdown": 150,
+    "cap": 40,
+    "diameter": 3,
+    "high": 1000,
+    "housing": "TO-5",
+    "leak": 10000,
+    "low": 400,
+    "mhz": 120,
+    "package": "Metal",
+    "peak": 800,
+    "response": 0.5
+  },
+  "S2385": {
+    "breakdown": 150,
+    "cap": 95,
+    "diameter": 5,
+    "high": 1000,
+    "housing": "TO-8",
+    "leak": 30000,
+    "low": 400,
+    "mhz": 40,
+    "package": "Metal",
+    "peak": 800,
+    "response": 0.5
+  },
+  "S2386-18K": {
+    "cap": 140,
+    "cooling": "Non-cooled",
+    "height": 1.1,
+    "high": 1100,
+    "housing": "TO-18",
+    "leak": 2,
+    "low": 320,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.6,
+    "rise": 400,
+    "width": 1.1
+  },
+  "S2386-18L": {
+    "cap": 140,
+    "cooling": "Non-cooled",
+    "height": 1.1,
+    "high": 1100,
+    "housing": "TO-18",
+    "leak": 2,
+    "low": 320,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.6,
+    "rise": 400,
+    "width": 1.1
+  },
+  "S2386-44K": {
+    "cap": 1600,
+    "cooling": "Non-cooled",
+    "height": 3.6,
+    "high": 1100,
+    "housing": "TO-5",
+    "leak": 20,
+    "low": 320,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.6,
+    "rise": 3600,
+    "width": 3.6
+  },
+  "S2386-45K": {
+    "cap": 2300,
+    "cooling": "Non-cooled",
+    "height": 4.6,
+    "high": 1100,
+    "housing": "TO-5",
+    "leak": 30,
+    "low": 320,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.6,
+    "rise": 5500,
+    "width": 3.9
+  },
+  "S2386-5K": {
+    "cap": 730,
+    "cooling": "Non-cooled",
+    "height": 2.4,
+    "high": 1100,
+    "housing": "TO-5",
+    "leak": 5,
+    "low": 320,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.6,
+    "rise": 1800,
+    "width": 2.4
+  },
+  "S2833-01": {
+    "cap": 700,
+    "cooling": "Non-cooled",
+    "height": 2.8,
+    "high": 1100,
+    "leak": 10,
+    "low": 320,
+    "package": "Plastic",
+    "peak": 960,
+    "response": 0.58,
+    "rise": 2500,
+    "width": 2.4
+  },
+  "S3071": {
+    "cap": 18,
+    "cooling": "Non-cooled",
+    "diameter": 5,
+    "high": 1060,
+    "housing": "TO-8",
+    "leak": 10000,
+    "low": 320,
+    "mhz": 40,
+    "package": "Metal",
+    "peak": 920,
+    "response": 0.54
+  },
+  "S3072": {
+    "cap": 7,
+    "cooling": "Non-cooled",
+    "diameter": 3,
+    "high": 1060,
+    "housing": "TO-5",
+    "leak": 10000,
+    "low": 320,
+    "mhz": 45,
+    "package": "Metal",
+    "peak": 920,
+    "response": 0.54
+  },
+  "S3274-05": {
+    "cap": 15,
+    "height": 3.5,
+    "high": 1100,
+    "leak": 1000,
+    "low": 760,
+    "package": "Plastic",
+    "peak": 960,
+    "response": 0.51,
+    "rise": 15000,
+    "width": 1
+  },
+  "S3399": {
+    "cap": 20,
+    "cooling": "Non-cooled",
+    "diameter": 3,
+    "high": 1000,
+    "housing": "TO-5",
+    "leak": 1000,
+    "low": 320,
+    "mhz": 100,
+    "package": "Metal",
+    "peak": 840,
+    "response": 0.58
+  },
+  "S3584-08": {
+    "cap": 300,
+    "cooling": "Non-cooled",
+    "height": 28,
+    "high": 1100,
+    "leak": 30000,
+    "low": 340,
+    "mhz": 10,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.66,
+    "width": 28
+  },
+  "S3588-08": {
+    "cap": 40,
+    "cooling": "Non-cooled",
+    "height": 3,
+    "high": 1100,
+    "leak": 10000,
+    "low": 340,
+    "mhz": 40,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.66,
+    "width": 30
+  },
+  "S3590-08": {
+    "cap": 40,
+    "cooling": "Non-cooled",
+    "height": 10,
+    "high": 1100,
+    "leak": 6000,
+    "low": 340,
+    "mhz": 40,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.66,
+    "width": 10
+  },
+  "S3590-09": {
+    "cap": 40,
+    "cooling": "Non-cooled",
+    "height": 10,
+    "high": 1100,
+    "housing": "Unsealed",
+    "leak": 6000,
+    "low": 340,
+    "mhz": 40,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.66,
+    "width": 10
+  },
+  "S3590-18": {
+    "cap": 40,
+    "cooling": "Non-cooled",
+    "height": 10,
+    "high": 1100,
+    "leak": 10000,
+    "low": 340,
+    "mhz": 40,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.65,
+    "width": 10
+  },
+  "S3590-19": {
+    "cap": 40,
+    "cooling": "Non-cooled",
+    "height": 10,
+    "high": 1100,
+    "housing": "Unsealed",
+    "leak": 10000,
+    "low": 340,
+    "mhz": 40,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.58,
+    "width": 10
+  },
+  "S3883": {
+    "cap": 6,
+    "cooling": "Non-cooled",
+    "diameter": 1.5,
+    "high": 1000,
+    "housing": "TO-5",
+    "leak": 1000,
+    "low": 320,
+    "mhz": 300,
+    "package": "Metal",
+    "peak": 840,
+    "response": 0.58
+  },
+  "S3884": {
+    "breakdown": 150,
+    "cap": 10,
+    "diameter": 1.5,
+    "high": 1000,
+    "housing": "TO-5",
+    "leak": 5000,
+    "low": 400,
+    "mhz": 400,
+    "package": "Metal",
+    "peak": 800,
+    "response": 0.5
+  },
+  "S3931": {
+    "cap": 40,
+    "height": 6,
+    "high": 1100,
+    "leak": 10000,
+    "low": 320,
+    "package": "Ceramic",
+    "peak": 920,
+    "response": 0.55,
+    "rise": 1500,
+    "width": 1
+  },
+  "S3932": {
+    "cap": 80,
+    "height": 12,
+    "high": 1100,
+    "leak": 20000,
+    "low": 320,
+    "package": "Ceramic",
+    "peak": 920,
+    "response": 0.55,
+    "rise": 3000,
+    "width": 1
+  },
+  "S3994-01": {
+    "cap": 40,
+    "cooling": "Non-cooled",
+    "height": 10,
+    "high": 1100,
+    "leak": 10000,
+    "low": 320,
+    "mhz": 20,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.65,
+    "width": 10
+  },
+  "S4315": {
+    "breakdown": 180,
+    "cap": 1,
+    "diameter": 0.2,
+    "high": 1000,
+    "housing": "TO-8",
+    "leak": 500,
+    "low": 400,
+    "mhz": 1000,
+    "package": "Metal",
+    "peak": 800,
+    "response": 0.5
+  },
+  "S4583-04": {
+    "cap": 15,
+    "height": 3,
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 1000,
+    "low": 760,
+    "package": "Plastic",
+    "peak": 960,
+    "response": 0.51,
+    "rise": 10000,
+    "width": 1
+  },
+  "S4584-04": {
+    "cap": 15,
+    "height": 3.5,
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 1000,
+    "low": 760,
+    "package": "Plastic",
+    "peak": 960,
+    "response": 0.51,
+    "rise": 10000,
+    "width": 1
+  },
+  "S4707-01": {
+    "cap": 14,
+    "cooling": "Non-cooled",
+    "height": 2.8,
+    "high": 1100,
+    "leak": 5000,
+    "low": 320,
+    "mhz": 20,
+    "package": "Plastic",
+    "peak": 960,
+    "response": 0.6,
+    "width": 2.4
+  },
+  "S4797-01": {
+    "cap": 50,
+    "cooling": "Non-cooled",
+    "height": 1.3,
+    "high": 1000,
+    "leak": 20,
+    "low": 320,
+    "package": "Plastic",
+    "peak": 720,
+    "response": 0.4,
+    "rise": 200,
+    "width": 1.3
+  },
+  "S5106": {
+    "cap": 40,
+    "cooling": "Non-cooled",
+    "height": 5,
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 5000,
+    "low": 320,
+    "mhz": 20,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.72,
+    "width": 5
+  },
+  "S5107": {
+    "cap": 150,
+    "cooling": "Non-cooled",
+    "height": 10,
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 10000,
+    "low": 320,
+    "mhz": 10,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.72,
+    "width": 10
+  },
+  "S5344": {
+    "breakdown": 160,
+    "cap": 120,
+    "diameter": 3,
+    "high": 1000,
+    "housing": "TO-5",
+    "leak": 10000,
+    "low": 200,
+    "mhz": 25,
+    "package": "Metal",
+    "peak": 620,
+    "response": 0.42
+  },
+  "S5627-01": {
+    "cap": 700,
+    "cooling": "Non-cooled",
+    "height": 1.3,
+    "high": 840,
+    "leak": 50,
+    "low": 320,
+    "package": "Plastic",
+    "peak": 540,
+    "response": 0.3,
+    "rise": 2000,
+    "width": 1.3
+  },
+  "S5821": {
+    "cap": 3,
+    "cooling": "Non-cooled",
+    "diameter": 1.2,
+    "high": 1100,
+    "housing": "TO-18",
+    "leak": 2000,
+    "low": 320,
+    "mhz": 25,
+    "package": "Metal",
+    "peak": 960,
+    "response": 0.52
+  },
+  "S5870": {
+    "cap": 50,
+    "cooling": "Non-cooled",
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 10000,
+    "low": 320,
+    "mhz": 10,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.72
+  },
+  "S5971": {
+    "cap": 3,
+    "cooling": "Non-cooled",
+    "diameter": 1.2,
+    "high": 1060,
+    "housing": "TO-18",
+    "leak": 1000,
+    "low": 320,
+    "mhz": 100,
+    "package": "Metal",
+    "peak": 920,
+    "response": 0.55
+  },
+  "S5972": {
+    "cap": 3,
+    "cooling": "Non-cooled",
+    "diameter": 0.8,
+    "high": 1000,
+    "housing": "TO-18",
+    "leak": 500,
+    "low": 320,
+    "mhz": 500,
+    "package": "Metal",
+    "peak": 800,
+    "response": 0.55
+  },
+  "S5973": {
+    "cap": 1.6,
+    "cooling": "Non-cooled",
+    "diameter": 0.4,
+    "high": 1000,
+    "housing": "TO-18",
+    "leak": 100,
+    "low": 320,
+    "mhz": 1000,
+    "package": "Metal",
+    "peak": 760,
+    "response": 0.51
+  },
+  "S5973-01": {
+    "cap": 1.6,
+    "cooling": "Non-cooled",
+    "diameter": 0.4,
+    "high": 1000,
+    "housing": "TO-18",
+    "leak": 100,
+    "low": 320,
+    "mhz": 1000,
+    "package": "Metal",
+    "peak": 760,
+    "response": 0.51
+  },
+  "S5973-02": {
+    "cap": 1.6,
+    "cooling": "Non-cooled",
+    "diameter": 0.4,
+    "high": 1000,
+    "housing": "TO-18",
+    "leak": 100,
+    "low": 320,
+    "mhz": 1000,
+    "package": "Metal",
+    "peak": 760,
+    "response": 0.42
+  },
+  "S5980": {
+    "cap": 10,
+    "cooling": "Non-cooled",
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 2000,
+    "low": 320,
+    "mhz": 25,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.72
+  },
+  "S5981": {
+    "cap": 35,
+    "cooling": "Non-cooled",
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 4000,
+    "low": 320,
+    "mhz": 20,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.72
+  },
+  "S5990-01": {
+    "cap": 70,
+    "height": 4,
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 10000,
+    "low": 320,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.6,
+    "rise": 1000,
+    "width": 4
+  },
+  "S5991-01": {
+    "cap": 500,
+    "height": 9,
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 50000,
+    "low": 320,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.6,
+    "rise": 2000,
+    "width": 9
+  },
+  "S7105-04": {
+    "cap": 40,
+    "height": 4.2,
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 2000,
+    "low": 760,
+    "package": "Plastic",
+    "peak": 960,
+    "response": 0.51,
+    "rise": 5000,
+    "width": 1
+  },
+  "S7105-05": {
+    "cap": 40,
+    "height": 4.2,
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 2000,
+    "low": 760,
+    "package": "Plastic",
+    "peak": 960,
+    "response": 0.51,
+    "rise": 10000,
+    "width": 1
+  },
+  "S7509": {
+    "cap": 40,
+    "cooling": "Non-cooled",
+    "height": 2,
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 5000,
+    "low": 320,
+    "mhz": 20,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.72,
+    "width": 10
+  },
+  "S7510": {
+    "cap": 80,
+    "cooling": "Non-cooled",
+    "height": 6,
+    "high": 1100,
+    "housing": "Surface mount type",
+    "leak": 10000,
+    "low": 320,
+    "mhz": 15,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.72,
+    "width": 11
+  },
+  "S8543": {
+    "cap": 65,
+    "height": 24,
+    "high": 1100,
+    "leak": 15000,
+    "low": 320,
+    "package": "Ceramic",
+    "peak": 960,
+    "response": 0.58,
+    "rise": 20000,
+    "width": 0.7
+  },
+  "S8550-02": {
+    "breakdown": 400,
+    "cap": 9,
+    "height": 1.6,
+    "high": 1000,
+    "leak": 10000,
+    "low": 320,
+    "mhz": 250,
+    "package": "Ceramic",
+    "peak": 600,
+    "width": 1.6
+  },
+  "S8664-55": {
+    "breakdown": 400,
+    "cap": 80,
+    "height": 5,
+    "high": 1000,
+    "leak": 50000,
+    "low": 320,
+    "mhz": 40,
+    "package": "Ceramic",
+    "peak": 600,
+    "response": 0.24,
+    "width": 5
+  },
+  "SPCM-AQRH-10": {
+    "dark": 1500
+  },
+  "SPCM-AQRH-11": {
+    "dark": 1000
+  },
+  "SPCM-AQRH-12": {
+    "dark": 500
+  },
+  "SPCM-AQRH-13": {
+    "dark": 250
+  },
+  "SPCM-AQRH-14": {
+    "dark": 100
+  },
+  "SPCM-AQRH-15": {
+    "dark": 50
+  },
+  "SPCM-AQRH-16": {
+    "dark": 25
+  },
+  "TSOP31230": {
+    "agc": "AGC2",
+    "carrier": 30,
+    "family": "TSOP312"
+  },
+  "TSOP31233": {
+    "agc": "AGC2",
+    "carrier": 33,
+    "family": "TSOP312"
+  },
+  "TSOP31236": {
+    "agc": "AGC2",
+    "carrier": 36,
+    "family": "TSOP312"
+  },
+  "TSOP31238": {
+    "agc": "AGC2",
+    "carrier": 38,
+    "family": "TSOP312"
+  },
+  "TSOP31240": {
+    "agc": "AGC2",
+    "carrier": 40,
+    "family": "TSOP312"
+  },
+  "TSOP31256": {
+    "agc": "AGC2",
+    "carrier": 56,
+    "family": "TSOP312"
+  },
+  "TSOP31430": {
+    "agc": "AGC4",
+    "carrier": 30,
+    "family": "TSOP314"
+  },
+  "TSOP31433": {
+    "agc": "AGC4",
+    "carrier": 33,
+    "family": "TSOP314"
+  },
+  "TSOP31436": {
+    "agc": "AGC4",
+    "carrier": 36,
+    "family": "TSOP314"
+  },
+  "TSOP31438": {
+    "agc": "AGC4",
+    "carrier": 38,
+    "family": "TSOP314"
+  },
+  "TSOP31440": {
+    "agc": "AGC4",
+    "carrier": 40,
+    "family": "TSOP314"
+  },
+  "TSOP31456": {
+    "agc": "AGC4",
+    "carrier": 56,
+    "family": "TSOP314"
+  },
+  "TSOP32230": {
+    "agc": "AGC2",
+    "carrier": 30,
+    "family": "TSOP322"
+  },
+  "TSOP32233": {
+    "agc": "AGC2",
+    "carrier": 33,
+    "family": "TSOP322"
+  },
+  "TSOP32236": {
+    "agc": "AGC2",
+    "carrier": 36,
+    "family": "TSOP322"
+  },
+  "TSOP32238": {
+    "agc": "AGC2",
+    "carrier": 38,
+    "family": "TSOP322"
+  },
+  "TSOP32240": {
+    "agc": "AGC2",
+    "carrier": 40,
+    "family": "TSOP322"
+  },
+  "TSOP32256": {
+    "agc": "AGC2",
+    "carrier": 56,
+    "family": "TSOP322"
+  },
+  "TSOP32430": {
+    "agc": "AGC4",
+    "carrier": 30,
+    "family": "TSOP324"
+  },
+  "TSOP32433": {
+    "agc": "AGC4",
+    "carrier": 33,
+    "family": "TSOP324"
+  },
+  "TSOP32436": {
+    "agc": "AGC4",
+    "carrier": 36,
+    "family": "TSOP324"
+  },
+  "TSOP32438": {
+    "agc": "AGC4",
+    "carrier": 38,
+    "family": "TSOP324"
+  },
+  "TSOP32440": {
+    "agc": "AGC4",
+    "carrier": 40,
+    "family": "TSOP324"
+  },
+  "TSOP32456": {
+    "agc": "AGC4",
+    "carrier": 56,
+    "family": "TSOP324"
+  },
+  "TSOP34430": {
+    "agc": "AGC4",
+    "carrier": 30,
+    "family": "TSOP344"
+  },
+  "TSOP34433": {
+    "agc": "AGC4",
+    "carrier": 33,
+    "family": "TSOP344"
+  },
+  "TSOP34436": {
+    "agc": "AGC4",
+    "carrier": 36,
+    "family": "TSOP344"
+  },
+  "TSOP34438": {
+    "agc": "AGC4",
+    "carrier": 38,
+    "family": "TSOP344"
+  },
+  "TSOP34440": {
+    "agc": "AGC4",
+    "carrier": 40,
+    "family": "TSOP344"
+  },
+  "TSOP34456": {
+    "agc": "AGC4",
+    "carrier": 56,
+    "family": "TSOP344"
+  },
+  "TSOP34830": {
+    "agc": "AGC2",
+    "carrier": 30,
+    "family": "TSOP348"
+  },
+  "TSOP34833": {
+    "agc": "AGC2",
+    "carrier": 33,
+    "family": "TSOP348"
+  },
+  "TSOP34836": {
+    "agc": "AGC2",
+    "carrier": 36,
+    "family": "TSOP348"
+  },
+  "TSOP34838": {
+    "agc": "AGC2",
+    "carrier": 38,
+    "family": "TSOP348"
+  },
+  "TSOP34840": {
+    "agc": "AGC2",
+    "carrier": 40,
+    "family": "TSOP348"
+  },
+  "TSOP34856": {
+    "agc": "AGC2",
+    "carrier": 56,
+    "family": "TSOP348"
+  },
+  "TSOP38230": {
+    "agc": "AGC2",
+    "carrier": 30,
+    "family": "TSOP382"
+  },
+  "TSOP38233": {
+    "agc": "AGC2",
+    "carrier": 33,
+    "family": "TSOP382"
+  },
+  "TSOP38236": {
+    "agc": "AGC2",
+    "carrier": 36,
+    "family": "TSOP382"
+  },
+  "TSOP38238": {
+    "agc": "AGC2",
+    "carrier": 38,
+    "family": "TSOP382"
+  },
+  "TSOP38240": {
+    "agc": "AGC2",
+    "carrier": 40,
+    "family": "TSOP382"
+  },
+  "TSOP38256": {
+    "agc": "AGC2",
+    "carrier": 56,
+    "family": "TSOP382"
+  },
+  "TSOP38430": {
+    "agc": "AGC4",
+    "carrier": 30,
+    "family": "TSOP384"
+  },
+  "TSOP38433": {
+    "agc": "AGC4",
+    "carrier": 33,
+    "family": "TSOP384"
+  },
+  "TSOP38436": {
+    "agc": "AGC4",
+    "carrier": 36,
+    "family": "TSOP384"
+  },
+  "TSOP38438": {
+    "agc": "AGC4",
+    "carrier": 38,
+    "family": "TSOP384"
+  },
+  "TSOP38440": {
+    "agc": "AGC4",
+    "carrier": 40,
+    "family": "TSOP384"
+  },
+  "TSOP38456": {
+    "agc": "AGC4",
+    "carrier": 56,
+    "family": "TSOP384"
+  },
+  "TSOP75230": {
+    "agc": "AGC2",
+    "carrier": 30,
+    "family": "TSOP752"
+  },
+  "TSOP75233": {
+    "agc": "AGC2",
+    "carrier": 33,
+    "family": "TSOP752"
+  },
+  "TSOP75236": {
+    "agc": "AGC2",
+    "carrier": 36,
+    "family": "TSOP752"
+  },
+  "TSOP75238": {
+    "agc": "AGC2",
+    "carrier": 38,
+    "family": "TSOP752"
+  },
+  "TSOP75240": {
+    "agc": "AGC2",
+    "carrier": 40,
+    "family": "TSOP752"
+  },
+  "TSOP75256": {
+    "agc": "AGC2",
+    "carrier": 56,
+    "family": "TSOP752"
+  },
+  "TSOP75430": {
+    "agc": "AGC4",
+    "carrier": 30,
+    "family": "TSOP754"
+  },
+  "TSOP75436": {
+    "agc": "AGC4",
+    "carrier": 36,
+    "family": "TSOP754"
+  },
+  "TSOP75438": {
+    "agc": "AGC4",
+    "carrier": 38,
+    "family": "TSOP754"
+  },
+  "TSOP75440": {
+    "agc": "AGC4",
+    "carrier": 40,
+    "family": "TSOP754"
+  },
+  "TSOP75456": {
+    "agc": "AGC4",
+    "carrier": 56,
+    "family": "TSOP754"
+  },
+  "Tera-1024": {
+    "horizontal": 32,
+    "vertical": 32
+  },
+  "Tera-256": {
+    "horizontal": 16,
+    "vertical": 16
+  },
+  "Tera-4096": {
+    "horizontal": 64,
+    "vertical": 64
+  },
+  "TeraFAST-256": {
+    "horizontal": 256,
+    "vertical": 1
+  }
+}

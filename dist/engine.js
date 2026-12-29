@@ -112,6 +112,8 @@ group('Are you looking for a camera to image the sky in near infrared?',/Near in
 group('Do you want a radio receiver with no transmitter?',/Software defined radio receiver/)
 group('Is the light converted to an electrical signal by a photovoltaic infrared detector?',/photovoltaic|InAsSb/,.4)
 group('Do you need a compact radiation spectrometer based on a scintillator?',/Pocket scintillation/)
+group('Are you measuring gas absorption with a narrow infrared filter?',/InAsSb/,2.5)
+trait('Do you need an instrument that separates shortwave infrared light into a spectrum?',(b,f)=>b==='SWIR'&&f.includes('Miniature'))
 const answers=['Yes','No','Don’t know','Probably','Probably not']
 const scale=[1,-1,0,.5,-.5]
 function rank(history,excluded=[]){
