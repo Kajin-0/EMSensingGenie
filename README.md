@@ -81,13 +81,13 @@ The tests also sweep 1,651 integer frequencies from 50 through 1,700 GHz, exerci
 
 ## Find by application
 
-The default guide starts with the job and keeps the five-answer format. It ranks up to three relevant examples from 39 products and development boards in [guide.js](dist/guide.js). Each has a link, use case and practical limitation. The sensor library searches both collections. The CSV covers the technical catalog only.
+The default guide starts with the job and keeps the five-answer format. It ranks up to three relevant examples from 41 products and development boards in [guide.js](dist/guide.js). Each has a link, use case and practical limitation. The sensor library searches both collections. The CSV covers the technical catalog only.
 
 Answers route the session to a task. Within a task, explicit constraints filter options and weighted preferences change the order. Tentative answers follow the corresponding branch and carry half weight in numerical comparisons. The order is a curated recommendation, with no probability, sales commission or live price data. Some tasks have only one suitable example. When a setup rules out the available options, the guide explains the conflict. The guide asks about physical constraints first. It enumerates yes/no completions of the remaining preferences and selects the question that reduces uncertainty about the leading product most. It can stop if the current pick wins at least 85% of those completions, rising to 96% after two or more uncertain clues. These fractions describe the decision rules only. Keep going requests another question where available. Try another approach revisits the job using concrete everyday examples while preserving setup preferences.
 
 Identify a detector switches to the full technical finder. Both modes keep their own answers in memory until restart or page reload.
 
-The application tests cover 27 specific scenarios, all binary paths including refinements, and skipped or tentative clues. The lightweight UI test uses a simulated DOM to check continuation, infrared correction, mode switching and undo. Hardware suitability still depends on actual site conditions.
+The application tests cover 32 specific scenarios, all binary paths including refinements, and skipped or tentative clues. The lightweight UI test uses a simulated DOM to check continuation, infrared correction, mode switching and undo. Hardware suitability still depends on actual site conditions.
 
 ### Additional reading
 

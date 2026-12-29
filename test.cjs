@@ -131,7 +131,12 @@ const cases=[
  [{presence:1,distance:1,far:1},'bosch'],
  [{presence:1,distance:1,continuous:1,close:1,build:1},'short'],
  [{presence:1,outside:1},'outdoor'],
- [{light:1,uv:1},'uvi'],
+ [{light:1,uv:1,uvIndex:1},'uvi'],
+ [{picture:1,uv:1,uvImage:1},'uvCamera'],
+ [{picture:1,uv:1,build:1},'uv'],
+ [{picture:.5,uv:.5,uvImage:-1,uvIndex:1},'uvi'],
+ [{light:1,uv:1,uvLamp:1,uv254:1},'uvc'],
+ [{light:1,uv:1,uvLamp:1},undefined],
  [{light:1,color:1,object:1},'rgb'],
  [{light:1,build:1},'ambient'],
  [{airQuality:1,co2:1,particles:1},'air'],
@@ -148,6 +153,14 @@ for(const [prefs,id] of cases){
 }
 assert.equal(walk({},false,0).opts.length,0)
 assert.equal(walk({picture:.5,night:.5,dark:.5,allow:1,build:.5}).opts[0].key,'noir')
+const daylight={picture:1,night:-1,heat:-1,leak:-1,build:1}
+assert.equal(advise(daylight).q,'uv')
+assert.equal(advise({...daylight,uv:0}).q,'ordinary')
+for(const uv of [.5,1])for(const uvImage of [-1,0,1]){
+ const result=walk({...daylight,uv,uvImage})
+ assert(result.opts.length&&result.opts.every(x=>x.key.startsWith('uv')))
+}
+assert.equal(advise({warmth:-1,uvRetry:1},false,true).q,'uvImage')
 const used=new Set()
 let paths=0
 function explore(a,more=false){
