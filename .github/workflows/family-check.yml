@@ -1,0 +1,27 @@
+name: Verify recovery across applications
+on:
+  push:
+    branches: [qa/genie-family-checks-ci]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: git show 04816bf:dist/guide.js > baseline.js && node thousand.cjs baseline.js
+      - run: git show 32b309a:dist/guide.js > prior.js && node recovery.cjs prior.js
+      - run: git show f435d62:dist/guide.js > production.js && node paired.cjs production.js
+      - run: node test.cjs && node test-ui.cjs && node stress.cjs
+      - run: git show 18ada9a:dist/engine.js > previous.js && node replay.cjs previous.js
+      - run: git show a3f382d:dist/guide.js > output.js && node uv-door.cjs output.js
+      - run: git show 2d95e43:dist/guide.js > old-guide.js && node collisions.cjs old-guide.js
+      - run: git show 22446d1:dist/guide.js > deployed.js && node automatic.cjs deployed.js
+      - run: git show bc6eb43:dist/guide.js > original.js && node generalized.cjs original.js
