@@ -203,6 +203,9 @@ function reviewQuestion(s,decision){
  const votes=new Map(history)
  const val=q=>scale[votes.get(q)]
  if(checked.length>=2)return null
+ // Stop extra probes after a correction only for a complete, firm match.
+ if(s.corrected&&!excluded.length&&decision.guess&&history.every(([q,a])=>
+  Math.abs(scale[a])===1&&qs[q].yes[decision.top.i]===(scale[a]>0)))return null
  if(val(lightId)<0&&!checked.includes(lightId)){
   if(val(heatId)>0)return {index:lightId,label:secondLook.get(lightId),hint:'A sensor can read heat from a distance without seeing anything bright.'}
   if(history.length>=2&&!votes.has(heatId)&&!decision.guess)
@@ -224,17 +227,39 @@ function reviewQuestion(s,decision){
  const lead=decision.top.i
  const misses=conflicts(lead)
  if(misses.length&&history.every(([q,a])=>Math.abs(scale[a])===1)){
-  const repairs=new Map()
-  for(const {i,p} of decision.sorted){
-   if(!p)break
+  // Compare one-error explanations. A confirmed clue is no longer a
+  // plausible single mistake, even if the score still favors that group.
+  const viable=decision.sorted.filter(({i,p})=>{
+   if(!p)return false
    const errors=conflicts(i)
-   if(errors.length!==1)continue
-   const q=errors[0][0]
-   if(!checked.includes(q))repairs.set(q,(repairs.get(q)||0)+1)
+   return errors.length===1&&!checked.includes(errors[0][0])
+  })
+  if(viable.length){
+   const repairs=new Map()
+   for(const {i} of viable){
+    const q=conflicts(i)[0][0]
+    repairs.set(q,(repairs.get(q)||0)+1)
+   }
+   let bestSplit=-1,choice
+   for(const [q] of history){
+    const n=repairs.get(q)
+    if(!n)continue
+    const split=n*(viable.length-n)
+    if(split>bestSplit){choice=q;bestSplit=split}
+   }
+   if(repairs.size>1){
+    for(const [k,x] of qs.entries()){
+     if(votes.has(k)||!x.weight)continue
+     const n=viable.filter(({i})=>x.yes[i]).length
+     const split=n*(viable.length-n)
+     if(split>0&&split>=bestSplit){choice=k;bestSplit=split}
+    }
+   }
+   if(!votes.has(choice))return {index:choice,label:qs[choice].label,probe:true}
+   return verify(choice)
   }
-  const choice=[...repairs].sort((a,b)=>b[1]-a[1]||history.findIndex(x=>x[0]===a[0])-history.findIndex(x=>x[0]===b[0]))[0]
-  if(choice&&(!checked.length||history.length>=9))return verify(choice[0])
  }
+ let confirm,splitProbe
  if(decision.guess&&!misses.length){
   for(const {i,p} of decision.sorted.slice(1)){
    if(p<.02)break
@@ -244,11 +269,19 @@ function reviewQuestion(s,decision){
    if(checked.includes(q))continue
    const diff=qs.flatMap((x,k)=>x.yes[i]!==x.yes[lead]?[k]:[])
    if(diff.filter(k=>qs[k].weight>0).length>4)continue
-   const k=diff.find(k=>qs[k].weight>0&&!votes.has(k))
-   if(k!=null&&scale[votes.get(q)]&&!history.some(([id,v])=>diff.includes(id)&&v===2))return {index:k,label:qs[k].label,probe:true,group:lead}
+   const available=diff.filter(k=>qs[k].weight>0&&!votes.has(k))
+   if(available.length&&scale[votes.get(q)]&&!history.some(([id,v])=>diff.includes(id)&&v===2)){
+    for(const k of available){
+     const gain=decision.sorted.reduce((sum,r)=>sum+(qs[k].yes[r.i]!==qs[k].yes[lead]?r.p:0),0)
+     if(!splitProbe||gain>splitProbe.gain)splitProbe={index:k,label:qs[k].label,probe:true,group:lead,gain}
+    }
+    continue
+   }
    if(canReview(q))return verify(q)
+   if(diff.length===1)confirm=q
   }
  }
+ if(splitProbe)return splitProbe
  let best=null,importance=0
  for(const [q,a] of history){
   if(checked.includes(q)||!secondLook.has(q)||!scale[a])continue
@@ -263,7 +296,7 @@ function reviewQuestion(s,decision){
  }
  // If the search stalls, test a hypothetical reversed answer. This only
  // selects a clarification. A reversal is never applied automatically.
- if(!best&&!decision.guess&&history.length>=11&&decision.top.p<.86){
+ if(!best&&!decision.guess&&misses.length&&history.length>=11&&decision.top.p<.86){
   let improvement=.28
   for(const [q,a] of history){
    if(!secondLook.has(q)||checked.includes(q)||Math.abs(scale[a])!==1)continue
@@ -278,7 +311,7 @@ function reviewQuestion(s,decision){
  }
  // When a single answer tips a close result, ask an independent question
  // about the two plausible groups. Do this only once per proposed group.
- if(!best&&decision.guess&&decision.top.p<.96&&!(s.probed||[]).includes(decision.top.i)){
+ if(!best&&decision.guess&&decision.top.p<.96&&confirm==null&&!(s.probed||[]).includes(decision.top.i)){
   let weakest=.5,probe
   for(const [q,a] of history){
    if(!scale[a]||checked.includes(q))continue
@@ -295,11 +328,12 @@ function reviewQuestion(s,decision){
   }
   if(probe)return probe
  }
- return best
+ return best??(confirm!=null?verify(confirm):null)
 }
 function recordReview(s,request,a){
  if(request.probe){if(request.group!=null)(s.probed??=[]).push(request.group);s.history.push([request.index,a]);return}
  const entry=s.history.find(([id])=>id===request.index)
+ if(scale[entry[1]]*scale[a]<0)s.corrected=true
  entry[1]=a
  s.checked.push(request.index)
 }

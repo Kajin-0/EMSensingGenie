@@ -53,17 +53,25 @@ Keep going asks for more evidence. Try another model excludes a single example. 
 
 ## Regression coverage
 
-Compared with ebdaf5d, the revised group finder produced the following results. Each error run flips one definite answer and then uses the catalog traits, including on rechecks. Counts include probes and rechecks. Runs stop at 25 prompts before model refinement.
+The family finder uses up to two reviews. When firm answers conflict, it compares groups that disagree on exactly one unconfirmed clue. It prefers a fresh question when it separates those explanations at least as evenly as a recheck. For close alternatives it chooses a question separating the most competing weight. Groups differing by just one trait may require confirming that trait. A corrected, fully consistent match can stop at the original 86% threshold.
+
+Each synthetic error run flips one definite answer and then follows catalog traits. The 25-prompt budget counts reviews and probes before model refinement. Results compared with 18ada9a are below.
 
 | Scenario | Previous correct | Current correct | Previous mean prompts | Current mean prompts |
 | --- | ---: | ---: | ---: | ---: |
-| Consistent | 81/81 | 81/81 | 9.06 | 9.48 |
-| Single error in first six distinct clues | 465/484 | 484/484 | 13.19 | 13.39 |
-| Later errors shared by both versions | 147/233 | 198/233 | 16.06 | 14.52 |
+| Consistent | 81/81 | 81/81 | 9.48 | 9.48 |
+| Early mistake | 484/484 | 484/484 | 13.39 | 12.75 |
+| Late mistake, original conversation through mistake | 239/275 | 264/275 | 14.29 | 13.16 |
+| Late mistake, fresh conversation | 239/275 | 262/271 | 14.29 | 13.19 |
 
-The 17 early wrong guesses included four where only one catalog trait separated two groups. Before accepting a perfect match, the engine now checks close alternatives with at least 2% relative weight, at most four distinguishing traits and one contradicting answer. It prefers an unused distinguishing question. If no group fits all firm answers, it checks the clue whose removal restores the most groups, breaking ties by question order. For conflicting optical bands, a conditional question splits visible and UV from infrared and non-optical applications. This helps preserve the two-review limit. The original 86% threshold remains.
+The fixed replay preserved all 239 successes, corrected eight of nine wrong guesses and resolved 17 of 27 stalls. One wrong guess and ten stalls remain. Some old histories have already used both reviews. Fresh paths change which mistakes can be injected at positions 7–15. Nine fresh paths stalled and none guessed incorrectly. Results assume truthful follow-ups and do not measure real-world accuracy.
 
-The later comparison matches by target group and flipped question from positions 7–15 in the baseline. Paths change with the engine. Across all 275 later errors in the current suite, 239 recovered, nine guessed incorrectly and 27 remained unresolved. The suite enforces mean prompt budgets of 9.5 for consistent answers and 13.5 for early mistakes. These are synthetic regression checks. They assume correct follow-ups and cannot establish performance with real users.
+To reproduce the fixed replay in a checkout with the baseline commit, run
+
+```sh
+git show 18ada9a0189da29559e2d84947836cc80ddb814a:dist/engine.js > previous-engine.cjs
+node replay.cjs previous-engine.cjs
+```
 
 The baseline scoring tests without review using simulated consistent answers recovered 81 of 81 groups. Skipping every fourth answer recovered 70 of 81. Within known groups, 315 of 367 models reached a unique pick within seven questions and 52 remained unresolved. These are synthetic consistency checks using stored traits. They do not estimate real-world selection accuracy.
 
