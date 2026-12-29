@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s)
 const panel=$('section'), portrait=$('.portrait'), library=$('#catalog'), input=$('input'), filter=$('select')
 const rows=db.flatMap(([b,f,t,models],i)=>models.map(([m,id,url,s,d])=>({b,f,t,m,id,url,s,d,i})))
-$('#count').textContent=rows.length+' catalog entries'
+const modeButton=$('#mode')
 const sourceFor={
  OPT3001:'https://www.ti.com/product/OPT3001',OPT4048:'https://www.ti.com/product/OPT4048',
  MLX90614:'https://www.melexis.com/en/product/MLX90614/Factory-Calibrated-Infrared-Temperature-Sensor',
@@ -17,8 +17,10 @@ let limited=null
 function search(){
  const terms=input.value.toLowerCase().trim().split(/\s+/)
  const hits=rows.filter(r=>(limited===null||limited===r.i)&&(!filter.value||filter.value===r.b)&&terms.every(t=>[r.b,r.f,r.m,r.id,r.t,r.s,summary(r.d),r.m.includes('VIGO')?'MCT HgCdTe':'',r.f.includes('MPPC')?'SiPM':''].join(' ').toLowerCase().includes(t)))
- $('.strip span').textContent=hits.length+' matches'
- $('.rows').innerHTML=hits.map(r=>link(r,r.m+' '+r.id+'<span>'+r.b+' · '+r.f+(r.s?' · '+r.s:'')+(Object.keys(r.d).length?'<br>'+summary(r.d):'')+'</span>')).join('')||'<p>No matches.</p>'
+ const boardHits=limited===null&&!filter.value?Object.values(guides).filter(r=>terms.every(t=>[r.name,r.why,r.limit].join(' ').toLowerCase().includes(t))):[]
+ $('.strip span').textContent=hits.length+' catalog · '+boardHits.length+' guide'
+ const products=boardHits.map(r=>link(r,r.name+'<span>'+r.why+'</span>')).join('')
+ $('.rows').innerHTML=products+hits.map(r=>link(r,r.m+' '+r.id+'<span>'+r.b+' · '+r.f+(r.s?' · '+r.s:'')+(Object.keys(r.d).length?'<br>'+summary(r.d):'')+'</span>')).join('')||'<p>No matches.</p>'
  $('.rows').scrollTop=0
 }
 function openLibrary(i=null){
@@ -30,10 +32,11 @@ input.oninput=filter.onchange=search
 $('#library').onclick=()=>openLibrary()
 $('#help').onclick=()=>$('#about').showModal()
 for(const btn of document.querySelectorAll('.close'))btn.onclick=()=>btn.closest('dialog').close()
-$('#export').href='Photon-Genie.csv'
+$('#export').textContent='Catalog CSV';$('#export').href='Photon-Genie.csv'
 let state,undo=[]
-function start(){state={history:[],excluded:[],until:0,bands:{},details:{},avoid:{},extra:{}};undo=[];draw()}
-$('#restart').onclick=start
+function start(technical=false){state={technical,clues:{},more:false,history:[],excluded:[],until:0,bands:{},details:{},avoid:{},extra:{}};undo=[];draw()}
+$('#restart').onclick=()=>start(state.technical)
+modeButton.onclick=()=>change(()=>{state.technical=!state.technical})
 function change(fn){undo.push(structuredClone(state));fn();draw()}
 function act(label,fn,parent=$('.actions')){
  const b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b)
@@ -47,6 +50,10 @@ function screen(label,title,content){
  $('h1').focus({preventScroll:true})
 }
 function draw(){
+ modeButton.textContent=state.technical?'Find by application':'Identify a detector'
+ panel.classList.remove('results')
+ if(!state.technical)return guideScreen()
+
  const {history,excluded}=state
  const {top,best,canAsk,guess}=decide(state)
  const i=top.i,[band,name,t,models]=db[i]
@@ -103,6 +110,27 @@ function draw(){
   expression(history.length%3===0?0:1)
   screen('Question '+(number),qs[best].label,'<div class="choices"></div>')
   answers.forEach((label,a)=>act(label,()=>change(()=>{history.push([best,a])}),$('.choices')))
+ }
+ if(undo.length)act('Back',()=>{state=undo.pop();draw()})
+}
+function guideScreen(){
+ const {clues,more}=state
+ const {q,task,opts,note,extra}=advise(clues,more)
+ const n=Object.keys(clues).length
+ if(q){
+  expression(n%3===0?0:1)
+  const hint=n===0?'Think of a job you want a sensor to do.':q==='build'?'Choose No if you want something ready to use.':''
+  screen('Question '+(n+1),prompts[q],(hint?'<p class="hint">'+hint+'</p>':'')+'<div class="choices"></div>')
+  answers.forEach((label,a)=>act(label,()=>change(()=>{clues[q]=scale[a]}),$('.choices')))
+ }else{
+  expression(opts.length?2:1)
+  panel.classList.add('results')
+  const title=opts.length>1?'My suggestions':opts.length?'My suggestion':'Let’s check the setup'
+  const items=opts.map(r=>'<li><div>'+link(r,r.name)+'<span class="kind">'+(r.build?'DIY':r.key==='sdr'?'USB receiver':r.key==='gas'?'Professional':'Ready to use')+'</span></div><p>'+r.why+'</p><p class="limit">'+r.limit+(r.when?' '+r.when:'')+'</p></li>').join('')
+  screen(task,title,(note?'<p class="advice">'+note+'</p>':'')+(items?'<ol>'+items+'</ol>':''))
+  if(extra&&!more&&opts.length)act('Narrow it down',()=>change(()=>{state.more=true}))
+  if(!opts.length)act('Try technical questions',()=>change(()=>{state.technical=true}))
+
  }
  if(undo.length)act('Back',()=>{state=undo.pop();draw()})
 }

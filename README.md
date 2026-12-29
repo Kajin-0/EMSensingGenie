@@ -53,3 +53,19 @@ Keep going asks for more evidence. Try another model excludes a single example. 
 Simulated consistent answers recovered 81 of 81 groups. Skipping every fourth answer recovered 70 of 81. Within known groups, 315 of 367 models reached a unique pick within seven questions and 52 remained unresolved. These are synthetic consistency checks using stored traits. They do not estimate real-world selection accuracy.
 
 The tests also sweep 1,651 integer frequencies from 50 through 1,700 GHz, exercise missing values and tentative answers, and replay three fixed paths for two thermal arrays and a filtered InAsSb detector.
+
+## Find by application
+
+The default guide starts with the job and keeps the five-answer format. It ranks up to three relevant examples from 39 products and development boards in [guide.js](dist/guide.js). Each has a link, use case and practical limitation. The sensor library searches both collections. The CSV covers the technical catalog only.
+
+Answers route the session to a task. Within a task, explicit constraints filter options and weighted preferences change the order. Tentative answers follow the corresponding branch and carry half weight in numerical comparisons. The order is a curated recommendation, with no probability, sales commission or live price data. Some tasks have only one suitable example. When a setup rules out the available options, the guide explains the conflict. Narrow it down asks additional questions where available.
+
+Identify a detector switches to the full technical finder. Both modes keep their own answers in memory until restart or page reload.
+
+The application tests cover 27 specific scenarios, all binary paths including refinements, and skipped or tentative clues. These tests check decision logic. Hardware suitability still depends on actual site conditions.
+
+### Additional reading
+
+- [Raspberry Pi camera variants and infrared lighting](https://www.raspberrypi.com/products/camera-module-3/)
+- [Reolink on window reflections at night](https://reolink.com/blog/security-cameras-through-behind-window-glass/)
+- [FLIR on glass and thermal imaging](https://www.flir.com/discover/home-outdoor/can-thermal-imaging-see-through-walls/)

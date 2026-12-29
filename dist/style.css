@@ -39,3 +39,17 @@ input,select{width:100%;font:inherit;padding:12px;margin-bottom:8px;background:#
 @media(max-width:360px){strong{font-size:17px}nav{font-size:12px;gap:10px}}
 @media(prefers-reduced-motion:reduce){img{transition:none}}
 .spec{color:#efe8ff}.note{font-size:14px}.rows a{width:100%;font-size:16px}
+.hint{margin:-10px 0 22px;font-size:15px}
+.results h1{font-size:clamp(30px,3vw,40px);margin:8px 0 16px}
+.results ol{margin:0;padding:0;text-align:left;list-style:none;counter-reset:rank}
+.results li{position:relative;padding:15px 0 15px 34px;border-top:1px solid #ffffff20;counter-increment:rank}
+.results li:before{content:counter(rank) ".";font:20px Georgia;position:absolute;left:0;top:19px;color:#baa8d6}
+.results li>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.results .source{padding:0;font-size:18px;font-weight:550;line-height:1.35;border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffda9455}
+.kind{font-size:12px;color:#bcaad9;white-space:nowrap}
+.results p{font-size:15px;line-height:1.44;margin:6px 0 0;color:#f1edf9}
+.results .limit{font-size:14px;color:#bbb4d0}
+.results .advice{margin:0 0 16px;color:#e5dcf5}
+.results .actions{margin-top:0}
+.results .actions button:first-child{color:#ffda94}
+@media(max-width:760px){main:has(.results) .portrait{width:min(48vw,20svh)}.results li{padding:13px 0 13px 26px}.results .source{font-size:16px}.results li:before{top:15px}.results p{font-size:14px}.hint{margin:0 0 12px;font-size:14px}}

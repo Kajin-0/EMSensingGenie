@@ -103,3 +103,71 @@ assert(!narrow(inputs,[{...first,a:2}]).exact)
 assert.equal(narrow(inputs,[],['A']).ranked.length,2)
 console.log('Scenario, neutral, tentative, missing and rejection checks passed')
 `)
+eval(fs.readFileSync('dist/guide.js','utf8')+`
+function walk(prefs,more=false,other=-1){
+ const a={}
+ while(true){
+  const reply=advise(a,more)
+  if(!reply.q)return reply
+  assert(prompts[reply.q]&&!(reply.q in a))
+  a[reply.q]=prefs[reply.q]??other
+ }
+}
+const cases=[
+ [{picture:1,night:1,dark:1,allow:1,detail:1},'camera'],
+ [{picture:1,night:1,dark:1,allow:1,detail:1,build:1},'noir'],
+ [{picture:1,night:1,dark:1,allow:-1},'phone'],
+ [{picture:1,night:1,dark:1,allow:-1,glass:1},undefined],
+ [{picture:1,heat:1,phone:1},'phone'],
+ [{picture:1,heat:1,build:1,fixed:1},'array'],
+ [{picture:1,fast:1,build:1},'speed'],
+ [{picture:1,leak:1,methane:1},'gas'],
+ [{temperature:1,spot:1},'thermo'],
+ [{temperature:1,air:1,build:1},'room'],
+ [{temperature:1,glass:1},undefined],
+ [{presence:1,still:1},'presence'],
+ [{presence:1,door:1},'open'],
+ [{presence:1,cross:1,gap:1,build:1},'beam'],
+ [{presence:1,distance:1,far:1},'bosch'],
+ [{presence:1,distance:1,continuous:1,close:1,build:1},'short'],
+ [{presence:1,outside:1},'outdoor'],
+ [{light:1,uv:1},'uvi'],
+ [{light:1,color:1,object:1},'rgb'],
+ [{light:1,build:1},'ambient'],
+ [{airQuality:1,co2:1,particles:1},'air'],
+ [{airQuality:1,co2:1,build:1},'co2'],
+ [{magnet:1,heading:1},'mag'],
+ [{wireless:1,remote:1},'ir'],
+ [{wireless:1,card:1},'nfc'],
+ [{wireless:1,radio:1},'sdr'],
+ [{touch:1},'touch']
+]
+for(const [prefs,id] of cases){
+ const result=walk(prefs,true)
+ assert.equal(result.opts[0]?.key,id,JSON.stringify(prefs))
+}
+assert.equal(walk({},false,0).opts.length,0)
+assert.equal(walk({picture:.5,night:.5,dark:.5,allow:1,build:.5}).opts[0].key,'noir')
+const used=new Set()
+let paths=0
+function explore(a,more=false){
+ const r=advise(a,more)
+ if(r.q){
+  assert(prompts[r.q]&&!(r.q in a))
+  for(const v of [-1,1])explore({...a,[r.q]:v},more)
+ }else{
+  paths++
+  assert(r.opts.length<=3)
+  assert.equal(new Set(r.opts.map(o=>o.key)).size,r.opts.length)
+  for(const [i,o] of r.opts.entries()){
+    assert(o.why&&o.limit&&o.name&&o.url.startsWith('https://'))
+    if(i)assert(r.opts[i-1].score>=o.score)
+    used.add(o.key)
+  }
+  if(!more&&r.extra)explore(a,true)
+ }
+}
+explore({})
+console.log({paths,examples:used.size,checks:cases.length})
+assert.deepEqual([...Object.keys(guides).filter(k=>!used.has(k))],[])
+`)
