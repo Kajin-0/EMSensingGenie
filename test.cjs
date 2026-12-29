@@ -161,6 +161,96 @@ for(const uv of [.5,1])for(const uvImage of [-1,0,1]){
  assert(result.opts.length&&result.opts.every(x=>x.key.startsWith('uv')))
 }
 assert.equal(advise({warmth:-1,uvRetry:1},false,true).q,'uvImage')
+// Compare first results with the pre-change application guide (b9bbcbe).
+const overlaps=[
+ [
+  {
+   "picture": 1,
+   "night": 1,
+   "uv": 1,
+   "uvImage": 1
+  },
+  "uvCamera"
+ ],
+ [
+  {
+   "picture": 1,
+   "night": 1,
+   "leak": 1,
+   "methane": 1
+  },
+  "gas"
+ ],
+ [
+  {
+   "light": 1,
+   "wireless": 1,
+   "remote": 1
+  },
+  "ir"
+ ],
+ [
+  {
+   "presence": 1,
+   "light": 1,
+   "uv": 1
+  },
+  "uv"
+ ],
+ [
+  {
+   "light": 1,
+   "uv": 0,
+   "color": -1,
+   "uvRetry": 0
+  },
+  "Measuring light"
+ ],
+ [
+  {
+   "picture": 1,
+   "night": 1,
+   "dark": 1,
+   "allow": 1,
+   "fast": 1,
+   "build": 1
+  },
+  "speed"
+ ],
+ [
+  {
+   "picture": 1,
+   "uv": 1,
+   "uvImage": 0,
+   "uvLamp": 1,
+   "uv254": 1
+  },
+  "uvc"
+ ]
+]
+function countPrompts(suite){
+ let total=0
+ for(const [prefs,id] of suite){
+  const a={}
+  while(true){
+   const r=advise(a)
+   if(!r.q){
+    if(id==='Measuring light'){assert.equal(r.task,id);assert.equal(r.opts.length,0)}
+    else assert.equal(r.opts[0]?.key,id,JSON.stringify(prefs))
+    break
+   }
+   assert(prompts[r.q]&&!(r.q in a))
+   a[r.q]=prefs[r.q]??-1
+   total++
+  }
+ }
+ return total
+}
+const ordinaryCount=countPrompts(cases),overlapCount=countPrompts(overlaps)
+assert(ordinaryCount<=230&&overlapCount<=50)
+console.log({ordinaryCount,overlapCount})
+assert.equal(walk({light:1,uv:0,uvRetry:1,uvIndex:1}).opts[0].key,'uvi')
+assert.equal(walk({picture:1,uv:0,night:1,ordinary:-1}).opts.length,0)
 const used=new Set()
 let paths=0
 function explore(a,more=false){
