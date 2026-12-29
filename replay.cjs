@@ -6,7 +6,7 @@ function load(path){
   '\nreturn {db,qs,reviewQuestion,recordReview,decide}')()
 }
 const old=load(process.argv[2]),current=load('dist/engine.js')
-assert.deepEqual(old.qs.map(q=>q.label),current.qs.map(q=>q.label))
+assert.deepEqual(old.qs.map(q=>q.label),current.qs.slice(0,old.qs.length).map(q=>q.label))
 function step(engine,s,i,flip=false){
  const d=engine.decide(s),r=engine.reviewQuestion(s,d)
  if(!r&&d.guess)return d.top.i
@@ -41,5 +41,5 @@ for(const [i] of old.db.entries()){
 console.log(results)
 assert.equal(results['correct to correct'],239)
 assert.equal(results.before,3931)
-assert(results.after<=3619)
-assert(results['wrong to correct']>=8&&results['unresolved to correct']>=17)
+assert(results.after<=3535)
+assert(results['wrong to correct']===9&&results['unresolved to correct']===27)

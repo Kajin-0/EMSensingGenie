@@ -201,6 +201,7 @@ for(const [target,g] of db.entries()){
    if(review)recordReview(s,review,a)
    else s.history.push([q,a])
    assert(s.checked.length<=2)
+   assert(s.history.filter(([id])=>id>=secondary).length<=3)
    if(turn===24){
     assert(wrong)
     if(inject<6){turns.push(25);injected++;unresolved++}
@@ -215,7 +216,7 @@ const mean=x=>x.reduce((a,b)=>a+b,0)/x.length
 assert.equal(injected,484)
 assert.equal(recovered,injected)
 assert(mean(cleanTurns)<=768/81&&Math.max(...cleanTurns)<=15&&mean(turns)<=6482/484)
-assert(late.length>=271&&bad===0&&unanswered<=9&&mean(late)<=3574/271)
+assert(late.length===271&&bad===0&&unanswered===0&&mean(late)<=3498/271)
 console.log({cleanMean:mean(cleanTurns),earlyMean:mean(turns),late:late.length,bad,unanswered,lateMean:mean(late)})
 console.log({clean,min:Math.min(...cleanTurns),max:Math.max(...cleanTurns),injected,recovered,unresolved,incorrect:injected-recovered-unresolved,checks})
 assert.deepEqual(possibilities(decide({history:[],excluded:[],until:0}),[]),[])

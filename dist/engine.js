@@ -117,10 +117,24 @@ trait('Do you need an instrument that separates shortwave infrared light into a 
 // Used only to resolve contradictory band answers.
 const shortBand=qs.length
 band('Is your signal in the visible or ultraviolet range, including extreme UV?','Visible|UV|EUV',0)
+// Secondary questions split otherwise tied explanations. Zero selection
+// weight keeps them out of the normal interview.
+const secondary=qs.length
+group('Are you looking for a discrete photodiode component to wire into a circuit?',/photodiode/i,0)
+group('Does your setup use a detector module for an unenclosed beam on an optics bench?',/Free space/,0)
+group('Would the output be a graph of intensity across wavelengths or energies?',/spectromet|spectrograph|spectroscopy/i,0)
+group('Is the detector intended for an infrared link or for timing light pulses?',/remote control|flight|photon counting module/i,0)
+group('Are you looking for a device that receives coded commands from a handset?',/remote control/i,0)
+group('Do you need a two-dimensional X-ray image from a panel or pixel array?',/flat panel|pixel detector/i,0)
+group('Are you considering a silicon photodiode for a large illuminated spot or for photometry?',/Large-area|photometry/i,0)
+band('Is the source in the UV or visible range but outside the extreme UV?', 'UV|Visible',0)
+band('Is the wavelength in the longwave or far infrared?', 'LWIR|Far IR',0)
+group('Are you looking for a silicon component for fast optical pulses?',/Silicon PIN photodiode|Silicon avalanche photodiode/i,0)
+group('Are you looking for a silicon photodiode, including PIN or avalanche types?',/silicon (PIN |avalanche )?photodiode/i,0)
 const answers=['Yes','No','Don’t know','Probably','Probably not']
 const scale=[1,-1,0,.5,-.5]
-function rank(history,excluded=[],scoreOnly=false){
- const scores=db.map((_,i)=>excluded.includes(i)?-Infinity:history.reduce((v,[q,a])=>v+(qs[q].yes[i]?1:-1)*scale[a]*1.56,0))
+function rank(history,excluded=[],scoreOnly=false,confirmed=[]){
+ const scores=db.map((_,i)=>excluded.includes(i)?-Infinity:history.reduce((v,[q,a])=>v+(qs[q].yes[i]?1:-1)*scale[a]*1.56*(confirmed.includes(q)?2:1),0))
  const max=Math.max(...scores)
  const weights=scores.map(x=>Math.exp(x-max)),sum=weights.reduce((a,b)=>a+b,0)
  const sorted=weights.map((v,i)=>({p:v/sum,i})).sort((a,b)=>b.p-a.p)
@@ -136,7 +150,11 @@ function rank(history,excluded=[],scoreOnly=false){
 }
 function decide(state){
  const {history,excluded,until}=state
- const {sorted,best,gain}=rank(history,excluded)
+ // Two consistent firm confirmations carry more weight than an isolated
+ // conflicting clue. Never boost a correction or an uncertain answer.
+ const confirmed=state.checked?.length===2&&!state.corrected&&!state.uncertainReview&&
+  history.every(([,a])=>a===0||a===1)?state.checked:[]
+ const {sorted,best,gain}=rank(history,excluded,false,confirmed)
  const top=sorted[0]
  const supported=history.some(([q,a])=>scale[a]>0&&qs[q].yes[top.i])
  const strong=history.filter(([q,a])=>scale[a]!==0).length>=4&&supported&&top.p>=threshold
@@ -202,7 +220,18 @@ function reviewQuestion(s,decision){
  const {history,excluded,checked=[]}=s
  const votes=new Map(history)
  const val=q=>scale[votes.get(q)]
- if(checked.length>=2)return null
+ if(checked.length>=2){
+  if(history.filter(([q])=>q>=secondary).length>=3||history.length<9||s.corrected||!history.every(([,a])=>Math.abs(scale[a])===1))return null
+  const possible=decision.sorted.filter(({i,p})=>p>0&&history.filter(([q,a])=>qs[q].yes[i] !== (a===0)).length<=1)
+  let best=0,probe
+  for(let k=secondary;k<qs.length;k++){
+   if(votes.has(k))continue
+   const n=possible.filter(({i})=>qs[k].yes[i]).length
+   const split=n*(possible.length-n)
+   if(split>best){best=split;probe={index:k,label:qs[k].label,probe:true}}
+  }
+  return probe||null
+ }
  // Stop extra probes after a correction only for a complete, firm match.
  if(s.corrected&&!excluded.length&&decision.guess&&history.every(([q,a])=>
   Math.abs(scale[a])===1&&qs[q].yes[decision.top.i]===(scale[a]>0)))return null
@@ -267,7 +296,7 @@ function reviewQuestion(s,decision){
    if(errors.length!==1)continue
    const q=errors[0][0]
    if(checked.includes(q))continue
-   const diff=qs.flatMap((x,k)=>x.yes[i]!==x.yes[lead]?[k]:[])
+   const diff=qs.flatMap((x,k)=>k<secondary&&x.yes[i]!==x.yes[lead]?[k]:[])
    if(diff.filter(k=>qs[k].weight>0).length>4)continue
    const available=diff.filter(k=>qs[k].weight>0&&!votes.has(k))
    if(available.length&&scale[votes.get(q)]&&!history.some(([id,v])=>diff.includes(id)&&v===2)){
@@ -333,6 +362,7 @@ function reviewQuestion(s,decision){
 function recordReview(s,request,a){
  if(request.probe){if(request.group!=null)(s.probed??=[]).push(request.group);s.history.push([request.index,a]);return}
  const entry=s.history.find(([id])=>id===request.index)
+ if(entry[1]>1||a>1)s.uncertainReview=true
  if(scale[entry[1]]*scale[a]<0)s.corrected=true
  entry[1]=a
  s.checked.push(request.index)

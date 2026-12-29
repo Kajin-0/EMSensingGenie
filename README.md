@@ -41,7 +41,7 @@ Specifications may be measured at different wavelengths, temperatures, bias volt
 
 ## How matching works
 
-The family engine uses 104 regular questions plus one conditional band check across 81 groups. An equal prior per group avoids favoring a manufacturer with many package variants. Each definite answer adds or subtracts 1.56 from the log score. Tentative answers use half that weight. Don’t know carries zero weight. A question's selection priority is proportional to the product of the weight on each side of the split, adjusted to favor application questions.
+The family engine uses 104 regular questions, one conditional band check and 11 secondary questions across 81 groups. An equal prior per group avoids favoring a manufacturer with many package variants. Each definite answer adds or subtracts 1.56 from the log score. Tentative answers use half that weight. Don’t know carries zero weight. A question's selection priority is proportional to the product of the weight on each side of the split, adjusted to favor application questions.
 
 The first guess requires at least four informative clues, positive support and 86% of normalized group weight. This is a heuristic threshold. It has no calibration against real customers.
 
@@ -55,16 +55,18 @@ Keep going asks for more evidence. Try another model excludes a single example. 
 
 The family finder uses up to two reviews. When firm answers conflict, it compares groups that disagree on exactly one unconfirmed clue. It prefers a fresh question when it separates those explanations at least as evenly as a recheck. For close alternatives it chooses a question separating the most competing weight. Groups differing by just one trait may require confirming that trait. A corrected, fully consistent match can stop at the original 86% threshold.
 
-Each synthetic error run flips one definite answer and then follows catalog traits. The 25-prompt budget counts reviews and probes before model refinement. Results compared with 18ada9a are below.
+After two reviews with matching definite answers, the engine doubles the weight of the confirmed clues when the history is entirely definite. A changed or uncertain review disables this boost. After nine clues, up to three new questions can separate remaining groups with at most one mismatch. The finder keeps its 86% threshold.
+
+Each synthetic error flips one answer and then follows catalog traits. The 25-prompt budget counts reviews and probes before model refinement. Comparison with 49458f2 follows.
 
 | Scenario | Previous correct | Current correct | Previous mean prompts | Current mean prompts |
 | --- | ---: | ---: | ---: | ---: |
 | Consistent | 81/81 | 81/81 | 9.48 | 9.48 |
-| Early mistake | 484/484 | 484/484 | 13.39 | 12.75 |
-| Late mistake, original conversation through mistake | 239/275 | 264/275 | 14.29 | 13.16 |
-| Late mistake, fresh conversation | 239/275 | 262/271 | 14.29 | 13.19 |
+| Early mistake | 484/484 | 484/484 | 12.75 | 12.67 |
+| Late mistake, frozen prefix from 18ada9a | 264/275 | 275/275 | 13.16 | 12.85 |
+| Late mistake, fresh conversation | 262/271 | 271/271 | 13.19 | 12.91 |
 
-The fixed replay preserved all 239 successes, corrected eight of nine wrong guesses and resolved 17 of 27 stalls. One wrong guess and ten stalls remain. Some old histories have already used both reviews. Fresh paths change which mistakes can be injected at positions 7–15. Nine fresh paths stalled and none guessed incorrectly. Results assume truthful follow-ups and do not measure real-world accuracy.
+These developer benchmarks assume accurate follow-ups. Repeated misunderstandings can reinforce an incorrect guess. This is not real-world accuracy or product validation.
 
 To reproduce the fixed replay in a checkout with the baseline commit, run
 
