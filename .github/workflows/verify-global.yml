@@ -1,0 +1,20 @@
+name: Check global guide
+on:
+  push:
+    branches: [qa/global-sensor-validation]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test.cjs && node test-ui.cjs
+      - run: git show 18ada9a0189da29559e2d84947836cc80ddb814a:dist/engine.js > previous.js && node replay.cjs previous.js
